@@ -42,7 +42,7 @@ export const locales = {
     ],
     feedbackTitle: "Have a question about LidOn?", send: "Send feedback",
     feedbackNote: "GitHub feedback is public. Please leave out personal details and network addresses.",
-    top: "Back to top", copyright: "All rights reserved.",
+    personalSite: "Personal website", top: "Back to top", copyright: "All rights reserved.",
     close: "Close", previous: "Previous screenshot", next: "Next screenshot",
     sampleShots: "Screenshots use sample device and network data.",
     shots: [
@@ -94,7 +94,7 @@ export const locales = {
     ],
     feedbackTitle: "想聊聊 LidOn？", send: "提交反馈",
     feedbackNote: "GitHub 反馈会公开显示，请勿填写个人信息或网络地址。",
-    top: "回到顶部", copyright: "保留所有权利。",
+    personalSite: "个人网站", top: "回到顶部", copyright: "保留所有权利。",
     close: "关闭", previous: "上一张截图", next: "下一张截图",
     sampleShots: "截图中的设备和网络信息均为示例。",
     shots: [
@@ -146,7 +146,7 @@ export const locales = {
     ],
     feedbackTitle: "想聊聊 LidOn 嗎？", send: "提供意見",
     feedbackNote: "GitHub 上的意見會公開顯示，請勿填寫個人資訊或網路位址。",
-    top: "回到頂端", copyright: "保留所有權利。",
+    personalSite: "個人網站", top: "回到頂端", copyright: "保留所有權利。",
     close: "關閉", previous: "上一張截圖", next: "下一張截圖",
     sampleShots: "截圖中的裝置與網路資訊均為範例。",
     shots: [
@@ -198,7 +198,7 @@ export const locales = {
     ],
     feedbackTitle: "LidOn についてのご質問は？", send: "フィードバックを送る",
     feedbackNote: "GitHub への投稿は公開されます。個人情報やネットワークアドレスは記載しないでください。",
-    top: "ページ上部へ", copyright: "All rights reserved.",
+    personalSite: "個人サイト", top: "ページ上部へ", copyright: "All rights reserved.",
     close: "閉じる", previous: "前の画面", next: "次の画面",
     sampleShots: "画面のデバイス情報とネットワーク情報は表示例です。",
     shots: [

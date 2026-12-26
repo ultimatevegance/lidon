@@ -521,10 +521,12 @@ details[open] .plus { transform: rotate(45deg); }
 #contact .frame { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-block: 64px; }
 #contact h2 { font-size: clamp(29px,2.75vw,42px); }
 #contact p { margin-top: 12px; font-size: 16px; }
-footer { min-height: 115px; display: flex; align-items: center; gap: 20px; font-size: 14px; }
+footer { min-height: 115px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14px; }
 footer .brand { font-size: 21px; gap: 5px; }
 footer small { color: var(--fine); font-size: 14px; }
-footer > a:last-child { display: inline-flex; align-items: center; gap: 7px; padding-block: 11px; margin-left: auto; }
+.author-links { display: flex; flex-wrap: wrap; column-gap: 20px; margin-left: auto; }
+footer a:not(.brand) { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+.author-links .external { width: 15px; height: 15px; }
 footer .up { width: 17px; height: 17px; }
 
 /* The viewer always uses a dark surround to keep the screenshot in focus. */
@@ -571,7 +573,7 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   nav a:hover::after { transform: scaleX(1); }
   .choices a:hover { background-color: var(--surface); }
   .shot:hover .zoom { transform: none; opacity: 1; }
-  .questions summary:hover,footer > a:last-child:hover { color: var(--accent); }
+  .questions summary:hover,footer a:not(.brand):hover { color: var(--accent); }
   dialog .icon-button:hover,.copy:hover { background-color: #ffffff30; }
 }
 
@@ -677,7 +679,9 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   .cli p { max-width: none; }
   .faq h2 { max-width: none; }
   #contact .frame { flex-direction: column; text-align: center; }
-  footer { flex-wrap: wrap; gap: 6px 14px; padding: 25px 0; }
+  footer { gap: 6px 14px; padding: 25px 0; }
+  footer > a:last-child { margin-left: auto; }
+  .author-links { width: 100%; order: 2; margin-left: 0; }
   footer small { width: 100%; order: 3; font-size: 13px; }
   footer .brand { font-size: 20px; }
   footer .brand img { width: 39px; }
