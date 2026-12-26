@@ -252,6 +252,27 @@ nav a::after {
 }
 @keyframes breathe { from { opacity: .04; } to { opacity: .4; } }
 .art * { position: absolute; }
+/* Soften the painted silhouettes only when their moving counterparts are ready. */
+[data-theme="light"] .art.has-flock::before {
+  --x: 52.3cqw;
+  --y: 49cqh;
+  content: "";
+  position: absolute;
+  left: calc(var(--x) - 7cqw);
+  top: calc(var(--y) - 7cqh);
+  width: 14cqw;
+  height: 14cqh;
+  background: var(--image) calc(7cqw - var(--x)) calc(7cqh - var(--y)) / 100cqw 100cqh no-repeat;
+  filter: blur(1.8cqh);
+  mask-image: radial-gradient(ellipse closest-side,black 72%,transparent);
+}
+.flock {
+  top: calc(var(--sun) - 26%);
+  height: 23%;
+  width: min(52vw,700px);
+  left: 50%;
+  transform: translateX(-50%);
+}
 .sunlight {
   left: 50.7%;
   top: var(--sun);
@@ -284,6 +305,13 @@ nav a::after {
   height: var(--depth);
   mask-image: radial-gradient(ellipse 22% 103% at 50% 100%,black 62%,transparent);
 }
+.glints {
+  bottom: 0;
+  left: 50.7%;
+  width: 44%;
+  height: 100%;
+  transform: translateX(-50%);
+}
 /* Small bands of the existing reflection shear independently toward the viewer. */
 .water i {
   --offset: calc(var(--depth) * var(--row) / 24);
@@ -300,7 +328,7 @@ nav a::after {
 }
 .stars { display: none; inset: 0 0 58%; }
 [data-theme="dark"] .stars { display: block; }
-[data-theme="dark"] :is(.sunlight,.mist,.water) { display: none; }
+[data-theme="dark"] :is(.sunlight,.mist,.flock) { display: none; }
 .stars i {
   width: var(--size);
   height: var(--size);
@@ -733,6 +761,15 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   .button { padding-inline: 22px; font-size: 15px; }
   .demo,.cli { gap: 6%; }
 }
+/* On tablets the sky between the two columns is too narrow for the flock. */
+@media (min-width: 820px) and (max-width: 1199px) {
+  .flock {
+    top: var(--header);
+    left: calc(50% - 10vw);
+    width: min(56vw - 305px,338px);
+    height: 56px;
+  }
+}
 @media (max-width: 1000px) {
   .frame { width: 90%; }
   .header { font-size: 14px; }
@@ -787,7 +824,7 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   }
   .js .header:has(.nav-toggle[aria-expanded="true"]) nav { display: grid; grid-template-columns: 1fr; gap: 0; }
   .js nav a + a { border-top: 1px solid var(--line); }
-  .hero { grid-template-columns: 100%; justify-items: center; text-align: center; padding: var(--intro-pad) 0 72px; gap: 165px; }
+  .hero { grid-template-columns: 100%; justify-items: center; text-align: center; padding: var(--intro-pad) 0 72px; gap: calc(var(--lake) - 14px); }
   .intro { position: relative; padding: 0; z-index: 0; }
   .motion { left: auto; right: 0; bottom: -120px; }
   .atmosphere {
@@ -798,8 +835,19 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
     transform: translateX(-50%);
     background: var(--sky) var(--portrait) center bottom / max(100%,610px) 100% no-repeat;
   }
+  /* Ease the shoreline into the page behind the translucent menu bar. */
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 30px;
+    background: linear-gradient(transparent, var(--paper) 94%);
+  }
   .art { width: max(100%,610px); height: 100%; --image: var(--portrait); --depth: 9cqh; --sun: 75.4%; }
+  [data-theme="light"] .art.has-flock::before { --x: 52cqw; --y: 65.7cqh; }
+  .flock { width: 100vw; height: 76px; top: calc(100% - var(--lake)); }
   .water { mask-image: radial-gradient(ellipse 37% 103% at 50% 100%,black 64%,transparent); }
+  .glints { width: 74%; }
   .stars { bottom: 37%; }
   .platform { font-size: 14px; }
   h1 { font-size: clamp(46px,10vw,72px); }
@@ -834,7 +882,7 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
 @media (max-width: 530px) {
   .scenery { --header: 68px; --intro-pad: 36px; --lake: 264px; }
   .frame { width: calc(100% - 42px); }
-  .hero { padding-bottom: 32px; gap: 148px; }
+  .hero { padding-bottom: 32px; }
   .brand { font-size: 22px; gap: 5px; }
   .brand img { width: 42px; }
   .platform { font-size: 13px; gap: 7px; }

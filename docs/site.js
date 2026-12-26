@@ -95,6 +95,7 @@
   }, {passive:true})
 
   const theme = $(".theme")
+  let reflections
   function setTheme(dark) {
     root.dataset.theme = dark ? "dark" : "light"
     theme.setAttribute("aria-pressed", String(dark))
@@ -102,6 +103,7 @@
     $(".shot source").media = dark ? "all" : "not all"
     document.querySelectorAll("[data-gallery]").forEach(link => { link.href = shot("closed") })
     if (gallery.open) showSlide(index)
+    reflections?.resize()
   }
   theme.hidden = false
   setTheme(root.dataset.theme === "dark")
@@ -159,6 +161,151 @@
   let paused = false
   try { paused = localStorage.getItem("lidon-motion") === "paused" } catch {}
 
+  // Cache a single crest with a bright rim, a halo and a darker trough below it.
+  function crest(dark) {
+    const image = document.createElement("canvas")
+    image.width = 96
+    image.height = 32
+    const ctx = image.getContext("2d")
+    if (!ctx) return
+    ctx.translate(48, 16)
+    ctx.scale(3, 1)
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 16)
+    glow.addColorStop(0, dark ? "#caeeff" : "#fffad6")
+    glow.addColorStop(.4, dark ? "#91ccff69" : "#ffcd7770")
+    glow.addColorStop(1, "transparent")
+    ctx.fillStyle = glow
+    ctx.fillRect(-16, -16, 32, 32)
+    for (const [y, color] of [[3, dark ? "#153861a8" : "#974b267a"], [0, "#fff"]]) {
+      ctx.fillStyle = color
+      ctx.beginPath()
+      ctx.ellipse(0, y, 12, 1.8, 0, 0, 2 * Math.PI)
+      ctx.fill()
+    }
+    return image
+  }
+
+  function animateLake() {
+    const glints = document.createElement("canvas")
+    const flock = document.createElement("canvas")
+    const lake = glints.getContext("2d")
+    const sky = flock.getContext("2d")
+    const sunlight = crest(false), moonlight = crest(true)
+    if (!lake || !sky || !sunlight || !moonlight) return
+    glints.className = "glints"
+    flock.className = "flock"
+    $(".water").append(glints)
+    $(".art").append(flock)
+    $(".art").classList.add("has-flock")
+
+    const waves = Array.from({length: 216}, (_, n) => {
+      // A tapered column, dense near the light source, fans out toward shore.
+      const depth = (n * .618034) % 1
+      const spread = (n * .414214) % 1 * 2 - 1
+      return {
+        x: .5 + spread * Math.abs(spread) * (.12 + depth * .35),
+        depth, phase: n * 13.7, speed: 2.4 + n % 11 * .31,
+        length: (.48 + depth) * (8 + n % 17)
+      }
+    })
+    let width, height, left, right, skyHeight
+    let time = 0, last = 0, frame = 0
+
+    function drawWater(light) {
+      lake.clearRect(0, 0, width, height)
+      for (const {x, depth, phase, speed, length} of waves) {
+        const angle = phase + time * speed
+        const gleam = (.5 + .5 * Math.sin(angle)) ** 4
+        const size = length * (.65 + .8 * gleam)
+        const cx = x * width + Math.sin(angle * .48) * (2 + depth * 5)
+        const cy = depth * height + Math.cos(angle * .36) * (1 + depth)
+        const h = (4 + 6 * depth) * (1 + gleam * .6)
+        lake.globalAlpha = gleam * (1 - Math.abs(x - .5) * .85)
+        lake.drawImage(light, cx - size/2, cy - h/2, size, h)
+      }
+    }
+
+    // The flock banks over the valley, each bird alternating short flaps and glides.
+    function drawBirds() {
+      sky.clearRect(0, 0, flock.width, skyHeight)
+      if (right <= left || !skyHeight) return
+      sky.fillStyle = "#19364c"
+      const span = right - left
+      const size = Math.min(1.25, span / 115, skyHeight / 58)
+      for (let i = 0; i < 6; i++) {
+        const turn = time * .47 - i * .285
+        const x = left + span * (.5 + .39 * Math.sin(turn))
+        const y = skyHeight * (.47 + .18 * Math.cos(turn) + .15 * Math.sin(i * 2.4 + time * .72))
+        const scale = size * (1 - i * .086)
+        const flap = Math.max(0, Math.sin(time * 2.6 + i)) * Math.sin(time * 15 + i * 2)
+        const tip = -3.8 + flap * 8
+        const bend = -4.2 + flap * 2
+        sky.save()
+        sky.translate(x, y)
+        sky.rotate(.3 * Math.sin(turn))
+        sky.scale(scale, scale)
+        sky.globalAlpha = .94 - i * .071
+        sky.beginPath()
+        sky.moveTo(-10, tip)
+        sky.quadraticCurveTo(-4, bend, 0, 0)
+        sky.quadraticCurveTo(4, bend, 10, tip)
+        sky.quadraticCurveTo(4, bend + 2, 0, 2.2)
+        sky.quadraticCurveTo(-4, bend + 2, -10, tip)
+        sky.fill()
+        sky.restore()
+      }
+    }
+
+    function draw() {
+      if (!width || !height) return
+      const dark = root.dataset.theme === "dark"
+      drawWater(dark ? moonlight : sunlight)
+      if (!dark) drawBirds()
+    }
+
+    function resize() {
+      if (reduced.matches) return
+      const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1))
+      for (const ctx of [lake, sky]) {
+        const canvas = ctx.canvas
+        canvas.width = Math.round(canvas.clientWidth * ratio)
+        canvas.height = Math.round(canvas.clientHeight * ratio)
+        ctx.scale(ratio, ratio)
+      }
+      width = glints.clientWidth
+      height = glints.clientHeight
+      skyHeight = flock.clientHeight
+      const rect = flock.getBoundingClientRect()
+      const description = $(".description").getBoundingClientRect()
+      const betweenColumns = rect.bottom > description.top && rect.top < description.bottom
+      left = betweenColumns ? description.right - rect.left : 0
+      right = betweenColumns ? $(".shot").getBoundingClientRect().left - rect.left : rect.width
+      draw()
+    }
+    function tick(now) {
+      if (now - last >= 1000 / 30 - 1) {
+        time += Math.min(now - last, 80) / 1000
+        last = now
+        draw()
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    const observer = new ResizeObserver(resize)
+    for (const element of [glints, flock, $(".description"), $(".shot")]) observer.observe(element)
+    return {
+      resize,
+      play(active) {
+        if (active && !frame) {
+          last = performance.now()
+          frame = requestAnimationFrame(tick)
+        } else if (!active) {
+          cancelAnimationFrame(frame)
+          frame = 0
+        }
+      }
+    }
+  }
+
   function populateScene() {
     const water = $(".water")
     const stars = $(".stars")
@@ -179,6 +326,7 @@
       star.style.setProperty("--delay", `${-n * .73}s`)
       stars.append(star)
     }
+    reflections = animateLake()
   }
   function updateMotion() {
     if (!reduced.matches && !$(".water").firstChild) populateScene()
@@ -188,6 +336,7 @@
     motion.setAttribute("aria-label", motion.title)
     scenery.classList.toggle("animated", !reduced.matches)
     scenery.classList.toggle("playing", !paused && !reduced.matches && visible && !document.hidden)
+    reflections?.play(scenery.classList.contains("playing"))
   }
   motion.addEventListener("click", () => {
     paused = !paused
