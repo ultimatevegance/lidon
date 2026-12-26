@@ -16,7 +16,13 @@ brew install --cask ultimatevegance/tap/lidon
 
 Turn off Closed-Lid Awake and confirm normal sleep has been restored before putting your MacBook in a bag. The setting can persist after you quit LidOn.
 
-LidOn is closed source. This Git repository and GitHub’s automatic “Source code” archives contain only the website and release automation. The website uses sample data and never reads your Mac’s power settings or network configuration.
+LidOn is closed source. This Git repository and GitHub’s automatic “Source code” archives contain only the website and release automation. The demo uses sample data and never reads your Mac’s power settings or network configuration.
+
+## Download statistics
+
+The [statistics section](https://ultimatevegance.github.io/lidon/#stats) shows GitHub’s download counts for stable Universal ZIPs, including repeats and automated checks. The latest release is part of the total. Homebrew reports installs, upgrades and reinstalls over 365 days for `ultimatevegance/tap/lidon` when available. The two sources overlap and cannot identify unique users.
+
+GitHub Actions refreshes the static pages every six hours using public counts. Scheduled refreshes compare the release and both asset IDs, sizes and digests against the verified site without downloading the ZIP. If they change, a full verification must succeed before the site can update. Visitors’ browsers never need to call analytics services. Offline previews omit counts until the build receives `LIDON_STATS`.
 
 ## Feedback
 

@@ -72,7 +72,10 @@
         <button type="button" class="motion icon-button" data-pause="{{pause}}" data-resume="{{resume}}" hidden>
           {{icon:pause}}{{icon:play}}
         </button>
-        <p class="platform">{{icon:mac}}{{platform}}</p>
+        <p class="platform">
+          <span>{{icon:mac}}<span class="requirement">{{platform}}</span><span class="compact-requirement">macOS 14+</span></span>
+          <a href="#stats" title="{{statsTitle}}">{{icon:chart}}{{statsLink}}</a>
+        </p>
         <h1 id="hero-title">{{line1}}<br>{{lead}}<span class="connected">{{connected}}</span>{{stop}}</h1>
         <p class="description">{{intro}}</p>
         <div class="action-row">
@@ -80,7 +83,7 @@
           <a class="button secondary" href="#demo">{{icon:play}}{{tryDemo}}</a>
         </div>
         <p class="release-row">
-          <span id="release-info">v{{version}} · ZIP {{size}} · {{notarized}}</span>
+          <span id="release-info"{{releaseKey}}>v{{version}} · ZIP {{size}} · {{notarized}}</span>
           <a href="#homebrew" aria-label="{{brewTitle}}">Homebrew {{icon:chevron}}</a>
         </p>
       </div>
@@ -93,7 +96,6 @@
             <source media="(prefers-color-scheme: dark)" srcset="{{root}}assets/{{id}}-closed-dark.webp">
             <img src="{{root}}assets/{{id}}-closed-light.webp" width="784" height="{{imageHeight}}" fetchpriority="high" alt="{{preview}}">
           </picture>
-          <span class="zoom">{{icon:expand}}</span>
         </a>
       </div>
     </section>
@@ -183,6 +185,31 @@
             </div>
           </details>{{questions}}
       </div>
+    </section>
+    <section id="stats" class="frame section" aria-labelledby="stats-title">
+      <div class="stats-heading">
+        <h2 id="stats-title">{{statsTitle}}</h2>{{statsTime}}
+      </div>
+      <dl class="counts">
+        <div>
+          <dt>{{statsAll}} <span>{{statsStable}}</span></dt>
+          <dd>{{allDownloads}}</dd>
+        </div>
+        <div>
+          <dt>{{statsLatest}} <span>v{{version}}</span></dt>
+          <dd>{{latestDownloads}}</dd>
+        </div>
+        <div>
+          <dt>{{statsBrew}} <span>{{statsPeriod}}</span></dt>
+          <dd>{{brewInstalls}}{{brewTime}}</dd>
+        </div>
+      </dl>
+      <p class="stats-note">{{statsNote}}</p>
+      <p class="stats-sources">
+        {{statsSources}}
+        <a href="https://api.github.com/repos/ultimatevegance/lidon/releases?per_page=100" target="_blank" rel="noopener noreferrer">GitHub Releases {{icon:external}}</a>
+        <a href="https://formulae.brew.sh/analytics/cask-install/365d/" target="_blank" rel="noopener noreferrer">Homebrew {{icon:external}}</a>
+      </p>
     </section>
     <section id="contact" aria-labelledby="feedback-title">
       <div class="frame">

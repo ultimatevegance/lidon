@@ -79,7 +79,10 @@
         <button type="button" class="motion icon-button" data-pause="Pause animations" data-resume="Resume animations" hidden>
           <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
         </button>
-        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>For macOS 14 and later</p>
+        <p class="platform">
+          <span><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="requirement">For macOS 14 and later</span><span class="compact-requirement">macOS 14+</span></span>
+          <a href="#stats" title="Downloads and installs"><svg class="icon chart" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chart"></use></svg>Stats</a>
+        </p>
         <h1 id="hero-title">Close the lid.<br>Stay <span class="connected">connected</span>.</h1>
         <p class="description">LidOn is a menu bar app that keeps your MacBook awake for builds, SSH and Screen Sharing, even with the lid closed and no external display.</p>
         <div class="action-row">
@@ -100,7 +103,6 @@
             <source media="(prefers-color-scheme: dark)" srcset="../assets/en-closed-dark.webp">
             <img src="../assets/en-closed-light.webp" width="784" height="1162" fetchpriority="high" alt="LidOn menu bar panel with Closed-Lid Awake on and local SSH and Screen Sharing ports listening.">
           </picture>
-          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></span>
         </a>
       </div>
     </section>
@@ -225,6 +227,31 @@ VNC (5900): Listening</pre>
             <p>Turn off Closed-Lid Awake and confirm that normal sleep is restored before packing your Mac. This setting can persist after quitting. Keep LidOn running for timers, the battery cutoff (20% by default) and temperature monitoring.</p>
           </details>
       </div>
+    </section>
+    <section id="stats" class="frame section" aria-labelledby="stats-title">
+      <div class="stats-heading">
+        <h2 id="stats-title">Downloads and installs</h2>
+      </div>
+      <dl class="counts">
+        <div>
+          <dt>ZIP downloads <span>All stable releases</span></dt>
+          <dd><span class="unreported">No public data yet</span></dd>
+        </div>
+        <div>
+          <dt>Latest ZIP downloads <span>v1.0.0</span></dt>
+          <dd><span class="unreported">No public data yet</span></dd>
+        </div>
+        <div>
+          <dt>Homebrew installs <span>Last 365 days</span></dt>
+          <dd><span class="unreported">No public data yet</span></dd>
+        </div>
+      </dl>
+      <p class="stats-note">ZIP downloads include repeat downloads and automated checks. Homebrew counts reported installs, upgrades and reinstalls. The counts can overlap and don’t measure unique users.</p>
+      <p class="stats-sources">
+        Data sources
+        <a href="https://api.github.com/repos/ultimatevegance/lidon/releases?per_page=100" target="_blank" rel="noopener noreferrer">GitHub Releases <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+        <a href="https://formulae.brew.sh/analytics/cask-install/365d/" target="_blank" rel="noopener noreferrer">Homebrew <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+      </p>
     </section>
     <section id="contact" aria-labelledby="feedback-title">
       <div class="frame">

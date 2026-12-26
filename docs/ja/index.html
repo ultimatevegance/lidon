@@ -79,7 +79,10 @@
         <button type="button" class="motion icon-button" data-pause="アニメーションを一時停止" data-resume="アニメーションを再開" hidden>
           <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
         </button>
-        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>macOS 14 以降に対応</p>
+        <p class="platform">
+          <span><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="requirement">macOS 14 以降に対応</span><span class="compact-requirement">macOS 14+</span></span>
+          <a href="#stats" title="ダウンロードとインストール"><svg class="icon chart" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chart"></use></svg>統計</a>
+        </p>
         <h1 id="hero-title">閉じても、<br><span class="connected">つながる</span>。</h1>
         <p class="description">LidOn は、蓋を閉じても MacBook のスリープを防ぐメニューバーアプリです。外部ディスプレイなしでビルドを続け、SSH や画面共有で接続できます。</p>
         <div class="action-row">
@@ -100,7 +103,6 @@
             <source media="(prefers-color-scheme: dark)" srcset="../assets/ja-closed-dark.webp">
             <img src="../assets/ja-closed-light.webp" width="784" height="1162" fetchpriority="high" alt="LidOn のメニューバー。閉じたままのスリープ防止が有効で、SSH と画面共有のポートが待機中です。">
           </picture>
-          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></span>
         </a>
       </div>
     </section>
@@ -225,6 +227,31 @@ VNC (5900): 待ち受け中</pre>
             <p>バッグに入れる前に「蓋を閉じても維持」をオフにして、通常のスリープ設定に戻ったことを確認してください。App の終了後も設定が残る場合があります。タイマー、低バッテリー保護（初期値 20%）、温度監視には LidOn の起動が必要です。</p>
           </details>
       </div>
+    </section>
+    <section id="stats" class="frame section" aria-labelledby="stats-title">
+      <div class="stats-heading">
+        <h2 id="stats-title">ダウンロードとインストール</h2>
+      </div>
+      <dl class="counts">
+        <div>
+          <dt>ZIP のダウンロード数 <span>すべての正式版</span></dt>
+          <dd><span class="unreported">公開データなし</span></dd>
+        </div>
+        <div>
+          <dt>最新版のダウンロード数 <span>v1.0.0</span></dt>
+          <dd><span class="unreported">公開データなし</span></dd>
+        </div>
+        <div>
+          <dt>Homebrew のインストール数 <span>過去 365 日間</span></dt>
+          <dd><span class="unreported">公開データなし</span></dd>
+        </div>
+      </dl>
+      <p class="stats-note">ZIP の件数には再ダウンロードや自動検証も含まれます。Homebrew は報告されたインストール、アップグレード、再インストールを集計します。両方に同じ操作が含まれる場合があり、利用者数とは異なります。</p>
+      <p class="stats-sources">
+        データ提供元
+        <a href="https://api.github.com/repos/ultimatevegance/lidon/releases?per_page=100" target="_blank" rel="noopener noreferrer">GitHub Releases <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+        <a href="https://formulae.brew.sh/analytics/cask-install/365d/" target="_blank" rel="noopener noreferrer">Homebrew <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+      </p>
     </section>
     <section id="contact" aria-labelledby="feedback-title">
       <div class="frame">

@@ -8,12 +8,27 @@ const release = process.env.LIDON_RELEASE
   ? JSON.parse(process.env.LIDON_RELEASE)
   : { version: "1.0.0", build: 100, bytes: 2217703 }
 assert.match(release.version, /^\d+\.\d+\.\d+$/)
+if (release.key !== undefined) assert.match(release.key, /^[0-9a-f]{64}$/)
 for (const v of [release.build, release.bytes]) assert.ok(Number.isSafeInteger(v) && v > 0)
 if (process.env.GITHUB_ACTIONS) assert.ok(process.env.LIDON_RELEASE, "Missing verified release")
 const releases = "https://github.com/ultimatevegance/lidon/releases"
 const archive = `LidOn-${release.version}-${release.build}-universal.zip`
 const downloadUrl = `${releases}/download/v${release.version}/${archive}`
 const notesUrl = `${releases}/tag/v${release.version}`
+const stats = process.env.LIDON_STATS ? JSON.parse(process.env.LIDON_STATS) : null
+if (stats) {
+  const count = value => Number.isSafeInteger(value) && value >= 0
+  assert.ok(count(stats.total) && count(stats.latest) && stats.latest <= stats.total, "Invalid ZIP counts")
+  assert.match(stats.timestamp, /^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/)
+  assert.equal(new Date(stats.timestamp).toISOString(), stats.timestamp.replace("Z", ":00.000Z"))
+  if (stats.homebrew === null) assert.equal(stats.brewEnd, null)
+  else {
+    assert.ok(count(stats.homebrew), "Invalid Homebrew count")
+    assert.match(stats.brewEnd, /^\d{4}-\d\d-\d\d$/)
+    assert.equal(new Date(stats.brewEnd).toISOString().slice(0,10), stats.brewEnd)
+    assert.ok(stats.brewEnd <= stats.timestamp.slice(0,10))
+  }
+}
 const out = new URL("../docs/", import.meta.url)
 const template = readFileSync(new URL("page.html", import.meta.url), "utf8")
 const ids = Object.keys(locales)
@@ -34,10 +49,23 @@ function page(path) {
   const root = path ? "../" : "./"
   const svg = name => `<svg class="icon ${name}" aria-hidden="true" width="24" height="24"><use href="${root}icons.svg#${name}"></use></svg>`
   const strings = Object.fromEntries(Object.entries(t).filter(([,v]) => typeof v === "string").map(([k,v]) => [k, escape(v)]))
+  const number = new Intl.NumberFormat(t.lang)
+  const metric = value => value == null
+    ? `<span class="unreported">${strings.statsMissing}</span>`
+    : `<data value="${value}">${number.format(value)}</data>`
   const values = {
     ...strings, root, id, url: base + id + "/",
     downloadUrl, notesUrl,
+    releaseKey: release.key ? ` data-release-key="${release.key}"` : "",
     version: release.version, size: `${(release.bytes / 1e6).toFixed(1)} MB`,
+    statsLink: stats ? strings.downloadCount.replace("{count}", number.format(stats.total)) : strings.statsShort,
+    allDownloads: metric(stats?.total),
+    latestDownloads: metric(stats?.latest),
+    brewInstalls: metric(stats?.homebrew),
+    statsTime: stats
+      ? `<time datetime="${stats.timestamp}">${strings.statsUpdated} ${stats.timestamp.slice(0,16).replace("T"," ")} UTC</time>` : "",
+    brewTime: stats?.brewEnd
+      ? `<time datetime="${stats.brewEnd}">${strings.statsThrough} ${stats.brewEnd}</time>` : "",
     entry: path ? "" : " data-auto-language",
     imageHeight: id.startsWith("zh") ? "1150" : "1162",
     alternates: langs.join("\n  "),

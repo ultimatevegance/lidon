@@ -1,5 +1,6 @@
 """Verify an existing LidOn ZIP, promote a draft, or select the public Pages download."""
 
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import os
@@ -18,6 +19,8 @@ TEAM = "47CZNZV3E7"
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 ZIP_NAME = re.compile(rf"LidOn-({VERSION})-([1-9][0-9]*)-universal\.zip")
 MAX_BYTES = 64 * 1024 * 1024
+MAX_COUNT = 2**53 - 1
+BREW_URL = "https://formulae.brew.sh/api/analytics/cask-install/365d.json"
 
 
 def require(condition, message):
@@ -30,7 +33,8 @@ def sha256(data):
 
 
 def api(path, *args):
-    return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}", *args]))
+    return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}", *args],
+                                              timeout=60))
 
 
 def inspect_archive(path, digest, *, extract_to=None):
@@ -178,28 +182,106 @@ def publish(tmp, release_id, digest):
     print("Published", result["html_url"])
 
 
-def site(tmp, release_id, digest):
-    if not release_id and not any(not r["draft"] and not r["prerelease"]
-                                  for page in api("releases?per_page=100", "--paginate", "--slurp")
-                                  for r in page):
-        print("Waiting for the first public release. The existing website stays online.")
-        return
-    latest = api("releases/latest")
-    require(not latest["draft"] and (not release_id or str(latest["id"]) == release_id),
-            "The requested release is not public and latest")
-    package, digest, line = assets(latest, digest or None)
-    name = package["name"]
-    base = f"https://github.com/{REPO}/releases/download/{latest['tag_name']}/"
+def homebrew():
+    """Homebrew may omit a tap entirely. Never infer installs from a short cask name."""
+    try:
+        data = json.loads(subprocess.check_output(
+            ["curl", "-q", "-fsS", "--max-time", "20", "--max-filesize", str(MAX_BYTES),
+             BREW_URL], timeout=25))
+        if data["category"] != "cask_install" or not isinstance(data["items"], list):
+            return None, None
+        end = data["end_date"]
+        day = date.fromisoformat(end)
+        if day.isoformat() != end or day > datetime.now(timezone.utc).date():
+            return None, None
+        count, = [row["count"] for row in data["items"] if row["cask"] == "ultimatevegance/tap/lidon"]
+        if re.fullmatch(r"0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+", count):
+            value = int(count.replace(",", ""))
+            if value <= MAX_COUNT:
+                return value, end
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, RecursionError):
+        pass
+    return None, None
+
+
+def stable(release):
+    return (release["draft"] is False and release["prerelease"] is False
+            and release["published_at"] and re.fullmatch("v" + VERSION, release["tag_name"]))
+
+
+def stats(releases, latest, package):
+    # The latest endpoint can be newer than the paginated list just after publication.
+    seen = set()
+    total = 0
+    for release in [latest, *releases]:
+        if not stable(release):
+            continue
+        for asset in release["assets"]:
+            match = ZIP_NAME.fullmatch(asset["name"])
+            if not match or "v" + match[1] != release["tag_name"] or asset["state"] != "uploaded":
+                continue
+            asset_id = asset["id"]
+            require(type(asset_id) is int and asset_id > 0, "Invalid GitHub asset ID")
+            if asset_id in seen:
+                continue
+            seen.add(asset_id)
+            count = asset["download_count"]
+            require(type(count) is int and 0 <= count <= MAX_COUNT - total, "Invalid ZIP download count")
+            total += count
+    installs, end = homebrew()
+    return {"total": total, "latest": package["download_count"], "homebrew": installs,
+            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "brewEnd": end}
+
+
+def verify_download(tmp, base, name, digest, line):
     for filename in (name, name + ".sha256"):
         # Exercise the visitor-facing links without an API token or cookies.
         subprocess.run(["curl", "-q", "-fsSL", "--proto", "=https", "--max-time", "45",
                         "--max-filesize", str(MAX_BYTES), "--retry", "5", "--retry-all-errors",
                         "--retry-delay", "3", "-o", tmp / filename, base + filename], check=True)
     require((tmp / (name + ".sha256")).read_bytes() == line, "Public checksum mismatch")
-    metadata = inspect_archive(tmp / name, digest)
+    return inspect_archive(tmp / name, digest)
+
+
+def release_key(release):
+    """Bind the deployed page to the exact ZIP and checksum that passed verification."""
+    files = sorted((a["name"], a["id"], a["size"], a["digest"]) for a in release["assets"])
+    return sha256(json.dumps([release["id"], release["tag_name"], files]).encode())
+
+
+def already_deployed(key):
+    page = subprocess.check_output(
+        ["curl", "-q", "-fsS", "--max-time", "20", "--max-filesize", "1048576",
+         "https://ultimatevegance.github.io/lidon/"], timeout=25)
+    return f'data-release-key="{key}"'.encode() in page
+
+
+def site(tmp, release_id, digest):
+    releases = [r for page in api("releases?per_page=100", "--paginate", "--slurp") for r in page]
+    if not release_id and not any(stable(r) for r in releases):
+        print("Waiting for the first public release. The existing website stays online.")
+        return
+    latest = api("releases/latest")
+    require(stable(latest) and (not release_id or str(latest["id"]) == release_id),
+            "The requested release is not public and latest")
+    package, verified_digest, line = assets(latest, digest or None)
+    name = package["name"]
+    base = f"https://github.com/{REPO}/releases/download/{latest['tag_name']}/"
+    key = release_key(latest)
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and not release_id and not digest:
+        if not already_deployed(key):
+            print("::warning::The current release does not match the verified site. Skipping refresh.")
+            return
+        version, build = ZIP_NAME.fullmatch(name).groups()
+        metadata = {"version": version, "build": int(build), "bytes": package["size"]}
+    else:
+        metadata = verify_download(tmp, base, name, verified_digest, line)
+    metadata["key"] = key
+    snapshot = stats(releases, latest, package)
     require(api("commits/main")["sha"] == os.environ["GITHUB_SHA"], "Stale workflow revision")
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print("metadata=" + json.dumps(metadata), file=output)
+        print("stats=" + json.dumps(snapshot, separators=(",", ":")), file=output)
         print("download=" + base + name, file=output)
 
 

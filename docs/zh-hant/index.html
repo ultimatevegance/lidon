@@ -79,7 +79,10 @@
         <button type="button" class="motion icon-button" data-pause="暫停動畫" data-resume="繼續播放動畫" hidden>
           <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
         </button>
-        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>適用於 macOS 14 或以上版本</p>
+        <p class="platform">
+          <span><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="requirement">適用於 macOS 14 或以上版本</span><span class="compact-requirement">macOS 14+</span></span>
+          <a href="#stats" title="下載與安裝統計"><svg class="icon chart" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chart"></use></svg>下載統計</a>
+        </p>
         <h1 id="hero-title">闔上螢幕，<br>保持<span class="connected">連線</span>。</h1>
         <p class="description">在 LidOn 選單列面板開啟「闔蓋不休眠」，MacBook 就能闔蓋編譯專案。無需外接顯示器，也能透過 SSH 或螢幕共享遠端存取。</p>
         <div class="action-row">
@@ -100,7 +103,6 @@
             <source media="(prefers-color-scheme: dark)" srcset="../assets/zh-hant-closed-dark.webp">
             <img src="../assets/zh-hant-closed-light.webp" width="784" height="1150" fetchpriority="high" alt="LidOn 選單列面板，闔蓋不休眠已開啟，本機 SSH 和螢幕共享通訊埠正在監聽。">
           </picture>
-          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></span>
         </a>
       </div>
     </section>
@@ -225,6 +227,31 @@ VNC (5900): 正在監聽</pre>
             <p>收進包包前，請先關閉「闔蓋不休眠」並確認系統已恢復正常睡眠。結束 App 後，這項設定仍可能生效。計時、低電量保護（預設 20%）與溫度監測都需要 LidOn 保持執行。</p>
           </details>
       </div>
+    </section>
+    <section id="stats" class="frame section" aria-labelledby="stats-title">
+      <div class="stats-heading">
+        <h2 id="stats-title">下載與安裝統計</h2>
+      </div>
+      <dl class="counts">
+        <div>
+          <dt>ZIP 下載次數 <span>所有正式版</span></dt>
+          <dd><span class="unreported">暫無公開資料</span></dd>
+        </div>
+        <div>
+          <dt>最新版下載次數 <span>v1.0.0</span></dt>
+          <dd><span class="unreported">暫無公開資料</span></dd>
+        </div>
+        <div>
+          <dt>Homebrew 安裝次數 <span>近 365 天</span></dt>
+          <dd><span class="unreported">暫無公開資料</span></dd>
+        </div>
+      </dl>
+      <p class="stats-note">ZIP 下載次數包含重複下載與自動驗證。Homebrew 統計已回報的安裝、升級與重新安裝次數。兩組資料可能重疊，無法據此推算不重複的使用者人數。</p>
+      <p class="stats-sources">
+        資料來源
+        <a href="https://api.github.com/repos/ultimatevegance/lidon/releases?per_page=100" target="_blank" rel="noopener noreferrer">GitHub Releases <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+        <a href="https://formulae.brew.sh/analytics/cask-install/365d/" target="_blank" rel="noopener noreferrer">Homebrew <svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+      </p>
     </section>
     <section id="contact" aria-labelledby="feedback-title">
       <div class="frame">

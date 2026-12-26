@@ -101,7 +101,8 @@
     root.dataset.theme = dark ? "dark" : "light"
     theme.setAttribute("aria-pressed", String(dark))
     $('meta[name="theme-color"]').content = dark ? "#0a1b31" : "#a3d4f0"
-    $(".shot source").media = dark ? "all" : "not all"
+    // The picture already follows system appearance. Override it only for a manual choice.
+    if (root.hasAttribute("data-manual-theme")) $(".shot source").media = dark ? "all" : "not all"
     document.querySelectorAll("[data-gallery]").forEach(link => { link.href = shot("closed") })
     if (gallery.open) showSlide(index)
     reflections?.resize()
@@ -109,8 +110,8 @@
   }
   theme.hidden = false
   theme.addEventListener("click", () => {
-    setTheme(root.dataset.theme !== "dark")
     root.dataset.manualTheme = ""
+    setTheme(root.dataset.theme !== "dark")
     save("lidon-theme", root.dataset.theme)
   })
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
