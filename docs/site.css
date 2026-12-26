@@ -235,6 +235,7 @@ nav a::after {
   --image: var(--landscape);
   --depth: 13.5cqh;
   --sun: 63.3%;
+  --axis: 50.75%;
 }
 .art,.connected::before { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -274,7 +275,7 @@ nav a::after {
   transform: translateX(-50%);
 }
 .sunlight {
-  left: 50.7%;
+  left: var(--axis);
   top: var(--sun);
   width: 32cqh;
   height: 32cqh;
@@ -284,6 +285,61 @@ nav a::after {
 @keyframes sunrise {
   from { transform: translate(-50%,-50%) scale(.74); opacity: .18; }
   to { transform: translate(-50%,-50%) scale(1.22); opacity: .85; }
+}
+/* Cover just the painted disk during its journey, following the distant ridge. */
+.horizon {
+  --descent: 0s;
+  --ascent: 1.65s;
+  left: var(--axis);
+  top: var(--sun);
+  transform: translate(-50%,-50%);
+  width: 10.6%;
+  height: 16%;
+  clip-path: polygon(0 0,100% 0,100% 76%,92% 76%,85% 81%,79% 85%,73% 84%,67% 89%,
+                     60% 89%,54% 92%,50% 89%,45% 80%,42% 85%,36% 82%,30% 90%,21% 78%,12% 78%,5% 73%,0 74%);
+  background: radial-gradient(ellipse closest-side,#ffe4a9 25%,#ffedbd 58%,transparent 99%);
+  animation: reveal-painting calc(var(--descent) + var(--ascent) + .2s) linear both;
+}
+[data-theme="dark"] .horizon {
+  background: radial-gradient(ellipse closest-side,#8aacca 5%,#809cbd 45%,transparent 92%);
+}
+.horizon.switching { --descent: .38s; --ascent: 1.05s; }
+.horizon.returning { --ascent: .65s; }
+.orb {
+  inset: 0;
+  margin: auto;
+  width: 46.6%;
+  height: 53.5%;
+  filter: drop-shadow(0 0 .8cqh #fffbd3) drop-shadow(0 0 1.5cqh #ffbd5380);
+  animation: rise var(--ascent) cubic-bezier(.21,.62,.32,1) var(--descent) both;
+}
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(#fffef4 38%,#fffacb);
+}
+.orb.crescent {
+  width: 39%;
+  height: 45%;
+  filter: drop-shadow(0 0 .7cqh #c3f3ffaf) drop-shadow(0 0 1.8cqh #91d1ff);
+}
+.crescent::before {
+  background: #f0ffff;
+  mask-image: radial-gradient(ellipse 50% 50% at 74% 29%,transparent 98%,black 100%);
+}
+.orb.setting { animation: sink var(--descent) ease-in both; }
+@keyframes rise {
+  from { transform: var(--rise-from,translate(-19%,135%) scale(.88)); }
+  to { transform: none; }
+}
+@keyframes sink {
+  to { transform: translate(17%,135%) scale(.88); }
+}
+@keyframes reveal-painting {
+  0%,82% { opacity: 1; }
+  to { opacity: 0; }
 }
 .mist {
   left: 32%;
@@ -843,7 +899,15 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
     height: 30px;
     background: linear-gradient(transparent, var(--paper) 94%);
   }
-  .art { width: max(100%,610px); height: 100%; --image: var(--portrait); --depth: 9cqh; --sun: 75.4%; }
+  .art { width: max(100%,610px); height: 100%; --image: var(--portrait); --depth: 9cqh; --sun: 75.4%; --axis: 50%; }
+  .horizon {
+    width: 19%;
+    height: 10.8%;
+    clip-path: polygon(0 0,100% 0,100% 44%,93% 54%,87% 71%,80% 77%,75% 80%,69% 84%,
+                       61% 88%,56% 89%,53% 92%,48% 82%,45% 86%,41% 82%,36% 89%,30% 77%,25% 78%,18% 73%,12% 75%,0 62%);
+  }
+  .orb { width: 32.4%; height: 52.4%; }
+  .orb.crescent { width: 27.4%; height: 44.9%; }
   [data-theme="light"] .art.has-flock::before { --x: 52cqw; --y: 65.7cqh; }
   .flock { width: 100vw; height: 76px; top: calc(100% - var(--lake)); }
   .water { mask-image: radial-gradient(ellipse 37% 103% at 50% 100%,black 64%,transparent); }

@@ -97,6 +97,7 @@
   const theme = $(".theme")
   let reflections
   function setTheme(dark) {
+    const previous = root.dataset.theme
     root.dataset.theme = dark ? "dark" : "light"
     theme.setAttribute("aria-pressed", String(dark))
     $('meta[name="theme-color"]').content = dark ? "#0a1b31" : "#a3d4f0"
@@ -104,9 +105,9 @@
     document.querySelectorAll("[data-gallery]").forEach(link => { link.href = shot("closed") })
     if (gallery.open) showSlide(index)
     reflections?.resize()
+    if (previous !== root.dataset.theme) moveSky(previous)
   }
   theme.hidden = false
-  setTheme(root.dataset.theme === "dark")
   theme.addEventListener("click", () => {
     setTheme(root.dataset.theme !== "dark")
     root.dataset.manualTheme = ""
@@ -160,6 +161,53 @@
   let visible = false
   let paused = false
   try { paused = localStorage.getItem("lidon-motion") === "paused" } catch {}
+
+  // The resting sun and moon belong to the artwork. Only overlay them in motion.
+  function moveSky(previous) {
+    const current = $(".horizon")
+    const setting = current?.querySelector(".setting")
+    const reversing = setting?.getAnimations().some(a => a.playState === "running")
+    const moving = reversing ? setting : current?.lastElementChild
+    const start = moving && !current.hidden && getComputedStyle(moving).transform
+    current?.remove()
+    if (paused || reduced.matches || (previous && !scenery.classList.contains("playing"))) return
+
+    const horizon = document.createElement("div")
+    horizon.className = "horizon"
+    function orb(mode) {
+      const disk = document.createElement("span")
+      disk.className = mode === "dark" ? "orb crescent" : "orb"
+      horizon.append(disk)
+      return disk
+    }
+    // A second switch can reverse either leg of the journey.
+    if (reversing) {
+      horizon.classList.add("returning")
+      horizon.style.setProperty("--rise-from", start)
+    } else if (previous) {
+      horizon.classList.add("switching")
+      const outgoing = orb(previous)
+      if (start) outgoing.style.transform = start
+      outgoing.classList.add("setting")
+    }
+    orb(root.dataset.theme)
+    horizon.addEventListener("animationend", event => {
+      if (event.target === horizon) horizon.remove()
+    })
+
+    // Start on the first frame with mountains, even on a slow connection.
+    // The reflection uses the same responsive image as the backdrop.
+    const background = getComputedStyle($(".water i")).backgroundImage.match(/^url\("(.+)"\)$/)
+    if (background) {
+      const image = new Image()
+      horizon.hidden = true
+      image.onload = () => { horizon.hidden = false }
+      image.onerror = () => horizon.remove()
+      image.src = background[1]
+      if (image.complete && image.naturalWidth) horizon.hidden = false
+    }
+    $(".sunlight").after(horizon)
+  }
 
   // Cache a single crest with a bright rim, a halo and a darker trough below it.
   function crest(dark) {
@@ -329,6 +377,7 @@
     reflections = animateLake()
   }
   function updateMotion() {
+    if (reduced.matches) $(".horizon")?.remove()
     if (!reduced.matches && !$(".water").firstChild) populateScene()
     motion.hidden = reduced.matches
     motion.classList.toggle("paused", paused)
@@ -349,5 +398,7 @@
     visible = entries[entries.length - 1].isIntersecting
     updateMotion()
   }).observe($(".atmosphere"))
+  setTheme(root.dataset.theme === "dark")
   updateMotion()
+  moveSky()
 })()
