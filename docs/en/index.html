@@ -68,8 +68,19 @@
     </header>
     <section class="hero frame" id="main" aria-labelledby="hero-title">
       <div class="intro">
+        <div class="atmosphere" aria-hidden="true">
+          <div class="art">
+            <div class="sunlight"></div>
+            <div class="mist"></div>
+            <div class="water"></div>
+            <div class="stars"></div>
+          </div>
+        </div>
+        <button type="button" class="motion icon-button" data-pause="Pause animations" data-resume="Resume animations" hidden>
+          <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
+        </button>
         <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>For macOS 14 and later</p>
-        <h1 id="hero-title">Close the lid.<br>Stay connected.</h1>
+        <h1 id="hero-title">Close the lid.<br>Stay <span class="connected">connected</span>.</h1>
         <p class="description">LidOn is a menu bar app that keeps your MacBook awake for builds, SSH and Screen Sharing, even with the lid closed and no external display.</p>
         <div class="action-row">
           <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>Download for Mac</a>

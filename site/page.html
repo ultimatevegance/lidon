@@ -61,8 +61,19 @@
     </header>
     <section class="hero frame" id="main" aria-labelledby="hero-title">
       <div class="intro">
+        <div class="atmosphere" aria-hidden="true">
+          <div class="art">
+            <div class="sunlight"></div>
+            <div class="mist"></div>
+            <div class="water"></div>
+            <div class="stars"></div>
+          </div>
+        </div>
+        <button type="button" class="motion icon-button" data-pause="{{pause}}" data-resume="{{resume}}" hidden>
+          {{icon:pause}}{{icon:play}}
+        </button>
         <p class="platform">{{icon:mac}}{{platform}}</p>
-        <h1 id="hero-title">{{line1}}<br>{{line2}}</h1>
+        <h1 id="hero-title">{{line1}}<br>{{lead}}<span class="connected">{{connected}}</span>{{stop}}</h1>
         <p class="description">{{intro}}</p>
         <div class="action-row">
           <a class="button primary" href="{{downloadUrl}}" aria-describedby="release-info">{{icon:download}}{{download}}</a>

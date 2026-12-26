@@ -115,6 +115,7 @@ code,pre { font-family: ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; 
 .secondary { background: var(--glass); border: 1px solid var(--rim); backdrop-filter: blur(15px); }
 .play { width: 17px; height: 17px; }
 .scenery {
+  position: relative;
   --height: clamp(780px,min(96svh,61vw),944px);
   --header: 92px;
   min-height: var(--height);
@@ -191,7 +192,131 @@ nav a::after {
   align-items: center;
   padding: 22px 0 calc(var(--height)*.116);
 }
-.intro { position: relative; z-index: 1; padding-bottom: calc(var(--height)*.2); }
+.intro { padding-bottom: calc(var(--height)*.2); }
+.connected {
+  position: relative;
+  color: #00605f;
+  --light: #00edcf;
+  text-shadow: 0 0 .045em #edffff, 0 0 .13em #56ffe4, 0 0 .36em #00dfbf91;
+}
+[data-theme="dark"] .connected {
+  color: #abfaff;
+  --light: #18defe;
+  text-shadow: 0 0 .045em #d6ffffaa, 0 0 .16em #26dfffba, 0 0 .42em #009fff96;
+}
+.motion {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  color: white;
+  background: #0c21389e;
+  border: 1px solid #ffffff50;
+}
+.motion:hover { background: #0c2138db; }
+.motion .icon { width: 17px; height: 17px; }
+.motion.paused .pause,.motion:not(.paused) .play { display: none; }
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  container-type: size;
+}
+/* Match the centered, bottom-aligned cover crop, including the wide-screen stretch. */
+.art {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%,100cqh * 3200 / 1840);
+  height: max(100%,57.5cqw);
+  container-type: size;
+  --image: var(--landscape);
+  --depth: 13.5cqh;
+  --sun: 63.3%;
+}
+.art,.connected::before { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .animated .art { display: block; }
+  .animated .connected::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: -.2em -.4em;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse, var(--light), transparent 70%);
+    animation: breathe 3.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes breathe { from { opacity: .04; } to { opacity: .4; } }
+.art * { position: absolute; }
+.sunlight {
+  left: 50.7%;
+  top: var(--sun);
+  width: 32cqh;
+  height: 32cqh;
+  background: radial-gradient(closest-side,#fffef3 12%,#fff7a780 36%,transparent);
+  animation: sunrise 4.3s ease-in-out infinite alternate;
+}
+@keyframes sunrise {
+  from { transform: translate(-50%,-50%) scale(.74); opacity: .18; }
+  to { transform: translate(-50%,-50%) scale(1.22); opacity: .85; }
+}
+.mist {
+  left: 32%;
+  top: calc(var(--sun) - 6%);
+  width: 36%;
+  height: 10%;
+  background: radial-gradient(ellipse 32% 16% at 32% 68%,#fffef6b0,transparent),
+              radial-gradient(ellipse 37% 10% at 54% 60%,#ffffffa8,transparent),
+              radial-gradient(ellipse 28% 6% at 72% 32%,#fffceedb,transparent);
+  animation: drift 15s linear -6s infinite;
+}
+@keyframes drift {
+  from { transform: translateX(-65%); opacity: 0; }
+  25%,70% { opacity: .88; }
+  to { transform: translateX(65%); opacity: 0; }
+}
+.water {
+  inset: auto 0 0;
+  height: var(--depth);
+  mask-image: radial-gradient(ellipse 22% 103% at 50% 100%,black 62%,transparent);
+}
+/* Small bands of the existing reflection shear independently toward the viewer. */
+.water i {
+  --offset: calc(var(--depth) * var(--row) / 24);
+  bottom: var(--offset);
+  left: 0;
+  width: 100%;
+  height: calc(var(--depth) / 24 + 1px);
+  background: var(--image) center calc(100% + var(--offset)) / 100% 100cqh no-repeat;
+  animation: ripple var(--period) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes ripple {
+  from { transform: translate(-.38%, -12%); }
+  to { transform: translate(.38%, 12%); }
+}
+.stars { display: none; inset: 0 0 58%; }
+[data-theme="dark"] .stars { display: block; }
+[data-theme="dark"] :is(.sunlight,.mist,.water) { display: none; }
+.stars i {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #f0fbff;
+  box-shadow: 0 0 3px 1px #c5eaffbc,0 0 8px 2px #8dcaff63;
+  animation: twinkle var(--period) ease-in-out var(--delay) infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: .07; transform: scale(.6); }
+  44% { opacity: .96; transform: scale(1.12); }
+  75% { opacity: .2; transform: scale(.8); }
+}
+.scenery:not(.playing) .art *,.scenery:not(.playing) .connected::before {
+  animation-play-state: paused;
+}
 .platform,.kicker {
   display: inline-flex;
   gap: 9px;
@@ -596,6 +721,7 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
 
 @media (min-width: 1680px) {
   .scenery { background-size: 100% 100%; }
+  .art { width: 100%; height: 100%; }
 }
 @media (max-width: 1199px) {
   .frame { width: 87%; }
@@ -662,11 +788,9 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   .js .header:has(.nav-toggle[aria-expanded="true"]) nav { display: grid; grid-template-columns: 1fr; gap: 0; }
   .js nav a + a { border-top: 1px solid var(--line); }
   .hero { grid-template-columns: 100%; justify-items: center; text-align: center; padding: var(--intro-pad) 0 72px; gap: 165px; }
-  .intro { padding: 0; z-index: 0; }
-  .intro::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
+  .intro { position: relative; padding: 0; z-index: 0; }
+  .motion { left: auto; right: 0; bottom: -120px; }
+  .atmosphere {
     top: calc(-1 * (var(--header) + var(--intro-pad) + 1px));
     bottom: calc(-1 * var(--lake));
     width: 100vw;
@@ -674,6 +798,9 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
     transform: translateX(-50%);
     background: var(--sky) var(--portrait) center bottom / max(100%,610px) 100% no-repeat;
   }
+  .art { width: max(100%,610px); height: 100%; --image: var(--portrait); --depth: 9cqh; --sun: 75.4%; }
+  .water { mask-image: radial-gradient(ellipse 37% 103% at 50% 100%,black 64%,transparent); }
+  .stars { bottom: 37%; }
   .platform { font-size: 14px; }
   h1 { font-size: clamp(46px,10vw,72px); }
   :is(:lang(zh),:lang(ja)) h1 { font-size: clamp(54px,11.2vw,76px); }

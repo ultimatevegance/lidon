@@ -68,8 +68,19 @@
     </header>
     <section class="hero frame" id="main" aria-labelledby="hero-title">
       <div class="intro">
+        <div class="atmosphere" aria-hidden="true">
+          <div class="art">
+            <div class="sunlight"></div>
+            <div class="mist"></div>
+            <div class="water"></div>
+            <div class="stars"></div>
+          </div>
+        </div>
+        <button type="button" class="motion icon-button" data-pause="暫停動畫" data-resume="繼續播放動畫" hidden>
+          <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
+        </button>
         <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>適用於 macOS 14 或以上版本</p>
-        <h1 id="hero-title">闔上螢幕，<br>保持連線。</h1>
+        <h1 id="hero-title">闔上螢幕，<br>保持<span class="connected">連線</span>。</h1>
         <p class="description">在 LidOn 選單列面板開啟「闔蓋不休眠」，MacBook 就能闔蓋編譯專案。無需外接顯示器，也能透過 SSH 或螢幕共享遠端存取。</p>
         <div class="action-row">
           <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下載 Mac 版</a>

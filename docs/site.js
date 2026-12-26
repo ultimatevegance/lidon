@@ -151,4 +151,54 @@
       }, 2500)
     })
   })
+
+  const scenery = $(".scenery")
+  const motion = $(".motion")
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+  let visible = false
+  let paused = false
+  try { paused = localStorage.getItem("lidon-motion") === "paused" } catch {}
+
+  function populateScene() {
+    const water = $(".water")
+    const stars = $(".stars")
+    for (let row = 0; row < 24; row++) {
+      const band = document.createElement("i")
+      band.style.setProperty("--row", row)
+      band.style.setProperty("--period", `${1.6 + .4 * Math.sin(row * 2)}s`)
+      band.style.setProperty("--delay", `${-row * .31}s`)
+      water.append(band)
+    }
+    // Scatter repeatably, so toggling themes or resizing never reshuffles the sky.
+    for (let n = 1; n <= 60; n++) {
+      const star = document.createElement("i")
+      star.style.left = `${n * 61.803 % 100}%`
+      star.style.top = `${(n * n * 13.73 + n * 29.3) % 100}%`
+      star.style.setProperty("--size", `${1 + (n % 5) * .4}px`)
+      star.style.setProperty("--period", `${3.8 + n % 9 * .48}s`)
+      star.style.setProperty("--delay", `${-n * .73}s`)
+      stars.append(star)
+    }
+  }
+  function updateMotion() {
+    if (!reduced.matches && !$(".water").firstChild) populateScene()
+    motion.hidden = reduced.matches
+    motion.classList.toggle("paused", paused)
+    motion.title = paused ? motion.dataset.resume : motion.dataset.pause
+    motion.setAttribute("aria-label", motion.title)
+    scenery.classList.toggle("animated", !reduced.matches)
+    scenery.classList.toggle("playing", !paused && !reduced.matches && visible && !document.hidden)
+  }
+  motion.addEventListener("click", () => {
+    paused = !paused
+    save("lidon-motion", paused ? "paused" : null)
+    updateMotion()
+  })
+  reduced.addEventListener("change", updateMotion)
+  document.addEventListener("visibilitychange", updateMotion)
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting
+    updateMotion()
+  }).observe($(".atmosphere"))
+  updateMotion()
 })()

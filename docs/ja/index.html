@@ -68,8 +68,19 @@
     </header>
     <section class="hero frame" id="main" aria-labelledby="hero-title">
       <div class="intro">
+        <div class="atmosphere" aria-hidden="true">
+          <div class="art">
+            <div class="sunlight"></div>
+            <div class="mist"></div>
+            <div class="water"></div>
+            <div class="stars"></div>
+          </div>
+        </div>
+        <button type="button" class="motion icon-button" data-pause="アニメーションを一時停止" data-resume="アニメーションを再開" hidden>
+          <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
+        </button>
         <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>macOS 14 以降に対応</p>
-        <h1 id="hero-title">閉じても、<br>つながる。</h1>
+        <h1 id="hero-title">閉じても、<br><span class="connected">つながる</span>。</h1>
         <p class="description">LidOn は、蓋を閉じても MacBook のスリープを防ぐメニューバーアプリです。外部ディスプレイなしでビルドを続け、SSH や画面共有で接続できます。</p>
         <div class="action-row">
           <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>Mac 版を入手</a>

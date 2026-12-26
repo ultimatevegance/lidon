@@ -20,6 +20,9 @@
     <path d="M20.8 14.7a9.3 9.3 0 0 1-11.5-11.5 9.1 9.1 0 1 0 11.5 11.5Z"/>
   </symbol>
   <symbol viewBox="0 0 24 24" id="check"><path d="m4.5 12 5 5 10-10"/></symbol>
+  <symbol viewBox="0 0 24 24" id="pause">
+    <path stroke-width="4" d="M8 5v14M16 5v14"/>
+  </symbol>
   <symbol viewBox="0 0 24 24" id="play">
     <path fill="currentColor" stroke="none" d="M5.5 4.4c0-1.42 1.49-2.21 2.66-1.5l12.01 7.59c1.14.73 1.14 2.3 0 3.02L8.16 21.1c-1.17.71-2.66-.08-2.66-1.5z"/>
   </symbol>
