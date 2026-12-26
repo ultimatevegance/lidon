@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#a3d4f0">
   <title>LidOn for Mac — Keep your MacBook awake with the lid closed</title>
-  <meta name="description" content="Keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed. Explore LidOn’s menu bar controls, timers and battery safeguards.">
+  <meta name="description" content="Download LidOn for Mac to keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed, even without an external display.">
   <link rel="canonical" href="https://ultimatevegance.github.io/lidon/en/">
   <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="LidOn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LidOn for Mac — Keep your MacBook awake with the lid closed">
-  <meta property="og:description" content="Keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed. Explore LidOn’s menu bar controls, timers and battery safeguards.">
+  <meta property="og:description" content="Download LidOn for Mac to keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed, even without an external display.">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://ultimatevegance.github.io/lidon/en/">
   <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-en.jpg">
@@ -40,6 +40,7 @@
       </a>
       <nav id="navigation" aria-label="Navigation">
         <a href="#demo">Demo</a>
+        <a href="./assets/en-closed-light.webp" data-gallery>View screenshots</a>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Feedback</a>
@@ -71,9 +72,10 @@
         <h1 id="hero-title">Close the lid.<br>Stay connected.</h1>
         <p class="description">LidOn is a menu bar app that keeps your MacBook awake for builds, SSH and Screen Sharing, even with the lid closed and no external display.</p>
         <div class="action-row">
-          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="./icons.svg#play"></use></svg>Try the demo</a>
-          <a class="button secondary" href="./assets/en-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="./icons.svg#pictures"></use></svg>View screenshots</a>
+          <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="./icons.svg#download"></use></svg>Download for Mac</a>
+          <a class="button secondary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="./icons.svg#play"></use></svg>Try the demo</a>
         </div>
+        <p id="release-info">v1.0.0 · ZIP 2.2 MB · Notarized by Apple</p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -174,6 +176,16 @@ VNC (5900): Listening</pre>
       <h2 id="faq-title">Frequently asked questions</h2>
       <div class="questions">
           <details>
+            <summary>How do I install LidOn?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>Click “Download for Mac” to get the ZIP file. Unzip it, drag LidOn to the Applications folder, then open it. Look for the shield icon in the menu bar. LidOn is a closed-source app signed with a Developer ID certificate and notarized by Apple.</p>
+            <p>For macOS 14 and later · For Apple silicon and Intel Macs</p>
+            <div class="release-links">
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip">Download for Mac</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.0">Release notes</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip.sha256">Download SHA-256 checksum</a>
+            </div>
+          </details>
+          <details>
             <summary>Do I need an external monitor?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
             <p>No. With Closed-Lid Awake enabled, your MacBook can stay awake on battery or AC power without an external display. This mode disables system sleep even while the lid is open.</p>
           </details>
@@ -188,10 +200,6 @@ VNC (5900): Listening</pre>
           <details>
             <summary>Can I put an awake MacBook in my bag?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
             <p>Turn off Closed-Lid Awake and confirm that normal sleep is restored before packing your Mac. This setting can persist after quitting. Keep LidOn running for timers, the battery cutoff (20% by default) and temperature monitoring.</p>
-          </details>
-          <details>
-            <summary>Where can I download LidOn?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
-            <p>LidOn is in development for macOS 14 and later. There’s no public download yet. The app is closed source. You can explore the demo and screenshots here without installing anything.</p>
           </details>
       </div>
     </section>

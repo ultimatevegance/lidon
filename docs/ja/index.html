@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#a3d4f0">
   <title>LidOn for Mac — MacBook を閉じてもスリープさせない</title>
-  <meta name="description" content="MacBook を閉じたままビルドを続け、SSH や画面共有でアクセス。LidOn のメニューバー操作、タイマー、バッテリー保護をブラウザで体験できます。">
+  <meta name="description" content="Mac 版 LidOn をダウンロード。外部ディスプレイがなくても、MacBook を閉じたままビルドを続け、SSH や画面共有で接続できます。タイマーやバッテリー保護機能も搭載しています。">
   <link rel="canonical" href="https://ultimatevegance.github.io/lidon/ja/">
   <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="LidOn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LidOn for Mac — MacBook を閉じてもスリープさせない">
-  <meta property="og:description" content="MacBook を閉じたままビルドを続け、SSH や画面共有でアクセス。LidOn のメニューバー操作、タイマー、バッテリー保護をブラウザで体験できます。">
+  <meta property="og:description" content="Mac 版 LidOn をダウンロード。外部ディスプレイがなくても、MacBook を閉じたままビルドを続け、SSH や画面共有で接続できます。タイマーやバッテリー保護機能も搭載しています。">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://ultimatevegance.github.io/lidon/ja/">
   <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-ja.jpg">
@@ -40,6 +40,7 @@
       </a>
       <nav id="navigation" aria-label="ナビゲーション">
         <a href="#demo">デモ</a>
+        <a href="../assets/ja-closed-light.webp" data-gallery>画面を見る</a>
         <a href="#features">機能</a>
         <a href="#faq">よくある質問</a>
         <a href="#contact">フィードバック</a>
@@ -71,9 +72,10 @@
         <h1 id="hero-title">閉じても、<br>つながる。</h1>
         <p class="description">LidOn は、蓋を閉じても MacBook のスリープを防ぐメニューバーアプリです。外部ディスプレイなしでビルドを続け、SSH や画面共有で接続できます。</p>
         <div class="action-row">
-          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>デモを試す</a>
-          <a class="button secondary" href="../assets/ja-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pictures"></use></svg>画面を見る</a>
+          <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>Mac 版を入手</a>
+          <a class="button secondary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>デモを試す</a>
         </div>
+        <p id="release-info">v1.0.0 · ZIP 2.2 MB · Apple による公証済み</p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -174,6 +176,16 @@ VNC (5900): 待ち受け中</pre>
       <h2 id="faq-title">よくある質問</h2>
       <div class="questions">
           <details>
+            <summary>LidOn をインストールするには？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>「Mac 版を入手」をクリックして ZIP ファイルをダウンロードします。解凍後、LidOn を「アプリケーション」フォルダにドラッグして開くと、メニューバーに盾のアイコンが表示されます。LidOn はクローズドソースのアプリで、Developer ID 証明書で署名され、Apple の公証を受けています。</p>
+            <p>macOS 14 以降に対応 · Apple シリコン搭載 Mac と Intel Mac に対応</p>
+            <div class="release-links">
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip">Mac 版を入手</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.0">リリースノート</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip.sha256">SHA-256 チェックサムをダウンロード</a>
+            </div>
+          </details>
+          <details>
             <summary>外部ディスプレイは必要ですか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
             <p>必要ありません。「蓋を閉じても維持」をオンにすると、電源接続時もバッテリー駆動時も、外部ディスプレイなしで MacBook を使い続けられます。蓋を開けている間もシステムのスリープは無効になります。</p>
           </details>
@@ -188,10 +200,6 @@ VNC (5900): 待ち受け中</pre>
           <details>
             <summary>蓋を閉じてすぐにバッグに入れても大丈夫ですか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
             <p>バッグに入れる前に「蓋を閉じても維持」をオフにして、通常のスリープ設定に戻ったことを確認してください。App の終了後も設定が残る場合があります。タイマー、低バッテリー保護（初期値 20%）、温度監視には LidOn の起動が必要です。</p>
-          </details>
-          <details>
-            <summary>どこからダウンロードできますか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
-            <p>LidOn は macOS 14 以降に対応するクローズドソースの App です。現在開発中で、一般向けのダウンロードはまだありません。インストールせずに、このサイトでデモと画面をご覧いただけます。</p>
           </details>
       </div>
     </section>

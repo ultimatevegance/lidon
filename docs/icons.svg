@@ -3,6 +3,7 @@
     <rect x="3.5" y="4.5" width="17" height="13" rx="1.8"/>
     <path d="M1.5 18h21M3 19h18"/>
   </symbol>
+  <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol viewBox="0 0 24 24" id="menu"><path d="M3 8h18M3 16h18"/></symbol>
   <symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   <symbol viewBox="0 0 24 24" id="globe">

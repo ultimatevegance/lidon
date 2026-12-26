@@ -36,6 +36,7 @@
       </a>
       <nav id="navigation" aria-label="{{nav}}">
         <a href="#demo">{{demo}}</a>
+        <a href="{{root}}assets/{{id}}-closed-light.webp" data-gallery>{{gallery}}</a>
         <a href="#features">{{features}}</a>
         <a href="#faq">{{faq}}</a>
         <a href="#contact">{{feedback}}</a>
@@ -64,9 +65,10 @@
         <h1 id="hero-title">{{line1}}<br>{{line2}}</h1>
         <p class="description">{{intro}}</p>
         <div class="action-row">
-          <a class="button primary" href="#demo">{{icon:play}}{{tryDemo}}</a>
-          <a class="button secondary" href="{{root}}assets/{{id}}-closed-light.webp" data-gallery>{{icon:pictures}}{{gallery}}</a>
+          <a class="button primary" href="{{downloadUrl}}" aria-describedby="release-info">{{icon:download}}{{download}}</a>
+          <a class="button secondary" href="#demo">{{icon:play}}{{tryDemo}}</a>
         </div>
+        <p id="release-info">v{{version}} · ZIP {{size}} · {{notarized}}</p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -146,7 +148,17 @@
     </section>
     <section id="faq" class="frame section faq" aria-labelledby="faq-title">
       <h2 id="faq-title">{{faqTitle}}</h2>
-      <div class="questions">{{questions}}
+      <div class="questions">
+          <details>
+            <summary>{{installTitle}}{{icon:plus}}</summary>
+            <p>{{installBody}}</p>
+            <p>{{platform}} · {{universal}}</p>
+            <div class="release-links">
+              <a href="{{downloadUrl}}">{{download}}</a>
+              <a href="{{notesUrl}}">{{releaseNotes}}</a>
+              <a href="{{downloadUrl}}.sha256">{{checksum}}</a>
+            </div>
+          </details>{{questions}}
       </div>
     </section>
     <section id="contact" aria-labelledby="feedback-title">

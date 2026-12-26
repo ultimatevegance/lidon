@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#a3d4f0">
   <title>LidOn for Mac — 合上盖子，保持连接</title>
-  <meta name="description" content="LidOn 是一款 macOS 菜单栏应用，让 MacBook 合盖后继续运行。了解 SSH、屏幕共享、定时防休眠、低电量与过热保护，在线体验合盖演示。">
+  <meta name="description" content="下载 LidOn，让 MacBook 合盖后继续编译项目。无需外接显示器，也能通过 SSH 或屏幕共享远程访问。支持定时防休眠、低电量与过热保护。">
   <link rel="canonical" href="https://ultimatevegance.github.io/lidon/zh-hans/">
   <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="LidOn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LidOn for Mac — 合上盖子，保持连接">
-  <meta property="og:description" content="LidOn 是一款 macOS 菜单栏应用，让 MacBook 合盖后继续运行。了解 SSH、屏幕共享、定时防休眠、低电量与过热保护，在线体验合盖演示。">
+  <meta property="og:description" content="下载 LidOn，让 MacBook 合盖后继续编译项目。无需外接显示器，也能通过 SSH 或屏幕共享远程访问。支持定时防休眠、低电量与过热保护。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://ultimatevegance.github.io/lidon/zh-hans/">
   <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-zh-hans.jpg">
@@ -40,6 +40,7 @@
       </a>
       <nav id="navigation" aria-label="网站导航">
         <a href="#demo">交互演示</a>
+        <a href="../assets/zh-hans-closed-light.webp" data-gallery>查看截图</a>
         <a href="#features">功能介绍</a>
         <a href="#faq">常见问题</a>
         <a href="#contact">反馈</a>
@@ -71,9 +72,10 @@
         <h1 id="hero-title">合上盖子，<br>保持连接。</h1>
         <p class="description">在 LidOn 菜单栏面板开启「合盖不休眠」，MacBook 就能合盖编译项目。无需外接显示器，也能通过 SSH 或屏幕共享远程访问。</p>
         <div class="action-row">
-          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>体验合盖演示</a>
-          <a class="button secondary" href="../assets/zh-hans-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pictures"></use></svg>查看截图</a>
+          <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下载 Mac 版</a>
+          <a class="button secondary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>体验合盖演示</a>
         </div>
+        <p id="release-info">v1.0.0 · ZIP 2.2 MB · 已通过 Apple 公证</p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -174,6 +176,16 @@ VNC (5900): 正在监听</pre>
       <h2 id="faq-title">常见问题</h2>
       <div class="questions">
           <details>
+            <summary>如何安装 LidOn？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>点击「下载 Mac 版」获取 ZIP 文件。解压后，将 LidOn 拖到「应用程序」文件夹并打开，就能在菜单栏看到盾牌图标。LidOn 是一款闭源应用，已使用 Developer ID 证书签名并通过 Apple 公证。</p>
+            <p>适用于 macOS 14 及以上版本 · 支持搭载 Apple 芯片或 Intel 处理器的 Mac</p>
+            <div class="release-links">
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip">下载 Mac 版</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.0">版本说明</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip.sha256">下载 SHA-256 校验和文件</a>
+            </div>
+          </details>
+          <details>
             <summary>合盖后必须连接外接显示器吗？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
             <p>不需要。开启「合盖不休眠」后，无论接入电源还是使用电池，MacBook 都可以在没有外接显示器的情况下保持运行。开盖时，这个选项也会禁用系统休眠。</p>
           </details>
@@ -188,10 +200,6 @@ VNC (5900): 正在监听</pre>
           <details>
             <summary>合盖后可以直接把 MacBook 放进包里吗？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
             <p>装包前，请先关闭「合盖不休眠」并确认系统已恢复正常休眠。退出应用后，这项设置仍可能生效。定时、低电量保护（默认 20%）和温度监测都需要 LidOn 保持运行。</p>
-          </details>
-          <details>
-            <summary>在哪里下载 LidOn？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
-            <p>LidOn 是一款闭源应用，适用于 macOS 14 及以上版本。目前仍在开发中，暂未提供公开下载。你可以先在本站体验演示、查看截图，无需安装。</p>
           </details>
       </div>
     </section>

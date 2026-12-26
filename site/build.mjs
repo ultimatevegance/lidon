@@ -3,6 +3,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { locales } from "./copy.mjs"
 
 const base = "https://ultimatevegance.github.io/lidon/"
+const release = { version: "1.0.0", build: 100, bytes: 2217703 }
+const releases = "https://github.com/ultimatevegance/lidon/releases"
+const archive = `LidOn-${release.version}-${release.build}-universal.zip`
+const downloadUrl = `${releases}/download/v${release.version}/${archive}`
 const out = new URL("../docs/", import.meta.url)
 const template = readFileSync(new URL("page.html", import.meta.url), "utf8")
 const ids = Object.keys(locales)
@@ -25,6 +29,8 @@ function page(path) {
   const strings = Object.fromEntries(Object.entries(t).filter(([,v]) => typeof v === "string").map(([k,v]) => [k, escape(v)]))
   const values = {
     ...strings, root, id, url: base + id + "/",
+    downloadUrl, notesUrl: `${releases}/tag/v${release.version}`,
+    version: release.version, size: `${(release.bytes / 1e6).toFixed(1)} MB`,
     entry: path ? "" : " data-auto-language",
     imageHeight: id.startsWith("zh") ? "1150" : "1162",
     alternates: langs.join("\n  "),
