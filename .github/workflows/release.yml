@@ -23,15 +23,20 @@ jobs:
     if: >-
       github.repository == 'ultimatevegance/lidon' && github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch' && (inputs.release_id != '' || inputs.sha256 != '')
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
+      - name: Restrict publication and retries to the repository owner
+        if: github.actor_id != github.repository_owner_id || github.triggering_actor != github.repository_owner
+        run: |
+          echo "::error::Only the repository owner can publish a locally verified package."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify the draft ZIP, attach its checksum and publish
+      - name: Match the draft to the locally verified ZIP, attach its checksum and publish
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ inputs.release_id }}
@@ -43,7 +48,7 @@ jobs:
     if: >-
       !cancelled() && github.repository == 'ultimatevegance/lidon' && github.ref == 'refs/heads/main' &&
       (needs.publish.result == 'success' || needs.publish.result == 'skipped')
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
@@ -53,7 +58,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify the anonymous download and Apple notarization
+      - name: Verify the public ZIP, version and SHA-256 checksum
         id: release
         env:
           GH_TOKEN: ${{ github.token }}

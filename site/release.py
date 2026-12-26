@@ -33,7 +33,8 @@ def api(path, *args):
     return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}", *args]))
 
 
-def verify_archive(path, digest):
+def inspect_archive(path, digest, *, extract_to=None):
+    """Check package integrity and metadata on any platform. CI never extracts the app."""
     match = ZIP_NAME.fullmatch(path.name)
     require(match and not path.is_symlink() and path.is_file(), "Expected a LidOn universal ZIP")
     require(0 < path.stat().st_size <= MAX_BYTES and sha256(path.read_bytes()) == digest,
@@ -49,7 +50,7 @@ def verify_archive(path, digest):
                  for table in ("InfoPlist", "Localizable"))
     paths = {f"LidOn.app/Contents/{name}" for name in files}
     dirs = {f"{parent}/" for name in paths for parent in Path(name).parents if parent != Path(".")}
-    with TemporaryDirectory() as tmp, ZipFile(path) as archive:
+    with ZipFile(path) as archive:
         names = archive.namelist()
         require(set(names) == paths | dirs and len(names) == len(set(names)),
                 "Unexpected, missing, or duplicate ZIP entries")
@@ -63,20 +64,31 @@ def verify_archive(path, digest):
                 continue
             expected_mode = 0o755 if "/MacOS/" in name else 0o644
             require(stat.S_ISREG(mode) and stat.S_IMODE(mode) == expected_mode, "Invalid file mode")
-            target = Path(tmp) / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(archive.read(member))
-            target.chmod(expected_mode)
+            require(member.file_size > 0, "Empty file in app bundle")
+            data = archive.read(member)  # Also validates each file's CRC on Linux.
+            if extract_to is not None:
+                target = extract_to / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                target.chmod(expected_mode)
 
-        app = Path(tmp) / "LidOn.app"
-        contents = app / "Contents"
-        info = plistlib.loads((contents / "Info.plist").read_bytes())
+        info = plistlib.loads(archive.read("LidOn.app/Contents/Info.plist"))
         expected = {"CFBundleIdentifier": "com.lidon.macos", "CFBundleExecutable": "LidOn",
                     "CFBundleShortVersionString": version, "CFBundleVersion": build,
                     "LSMinimumSystemVersion": "14.0"}
         require(all(info.get(k) == v for k, v in expected.items()), "Incorrect app metadata")
+    print(f"Verified {path.name}: {digest}")
+    return {"version": version, "build": int(build), "bytes": path.stat().st_size}
+
+
+def verify_archive(path, digest):
+    """Mandatory local preflight before the Mac uploads this exact ZIP to a draft."""
+    require(sys.platform == "darwin", "Run the pre-upload verification on the signing Mac")
+    with TemporaryDirectory() as tmp:
+        metadata = inspect_archive(path, digest, extract_to=Path(tmp))
+        app = Path(tmp) / "LidOn.app"
         for name, identifier in (("LidOn", "com.lidon.macos"), ("lidon-cli", "lidon-cli")):
-            executable = contents / "MacOS" / name
+            executable = app / "Contents" / "MacOS" / name
             archs = subprocess.check_output(["lipo", "-archs", executable], text=True).split()
             require(set(archs) == {"arm64", "x86_64"}, "Expected a universal executable")
             requirement = (f'anchor apple generic and identifier "{identifier}" and '
@@ -86,8 +98,8 @@ def verify_archive(path, digest):
             subprocess.run(["codesign", "--verify", "--all-architectures", "--deep", "--strict",
                             f"-R={requirement}", app if name == "LidOn" else executable], check=True)
         subprocess.run(["xcrun", "stapler", "validate", app], check=True)
-    print(f"Verified {path.name}: {digest}")
-    return {"version": version, "build": int(build), "bytes": path.stat().st_size}
+    print("Verified both architectures, Developer ID signatures and stapled Apple ticket.")
+    return metadata
 
 
 def assets(release, expected_hash=None, require_checksum=True):
@@ -144,7 +156,7 @@ def publish(tmp, release_id, digest):
     with archive.open("xb") as out:
         subprocess.run(["gh", "api", f"repos/{REPO}/releases/assets/{package['id']}",
                         "-H", "Accept: application/octet-stream"], stdout=out, check=True)
-    metadata = verify_archive(archive, digest)
+    metadata = inspect_archive(archive, digest)
     # Catch a broken template before promoting the draft. Do not pass the write token.
     subprocess.run(["node", "site/build.mjs"], check=True,
                    env={"PATH": os.environ["PATH"], "GITHUB_ACTIONS": "true",
@@ -184,7 +196,7 @@ def site(tmp, release_id, digest):
                         "--max-filesize", str(MAX_BYTES), "--retry", "5", "--retry-all-errors",
                         "--retry-delay", "3", "-o", tmp / filename, base + filename], check=True)
     require((tmp / (name + ".sha256")).read_bytes() == line, "Public checksum mismatch")
-    metadata = verify_archive(tmp / name, digest)
+    metadata = inspect_archive(tmp / name, digest)
     require(api("commits/main")["sha"] == os.environ["GITHUB_SHA"], "Stale workflow revision")
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print("metadata=" + json.dumps(metadata), file=output)
