@@ -68,7 +68,10 @@
           <a class="button primary" href="{{downloadUrl}}" aria-describedby="release-info">{{icon:download}}{{download}}</a>
           <a class="button secondary" href="#demo">{{icon:play}}{{tryDemo}}</a>
         </div>
-        <p id="release-info">v{{version}} · ZIP {{size}} · {{notarized}}</p>
+        <p class="release-row">
+          <span id="release-info">v{{version}} · ZIP {{size}} · {{notarized}}</span>
+          <a href="#homebrew" aria-label="{{brewTitle}}">Homebrew {{icon:chevron}}</a>
+        </p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -135,7 +138,7 @@
           <div class="terminal">
             <div class="terminal-bar"><span aria-hidden="true"></span>{{terminal}} · {{sample}}</div>
             <div class="command">
-              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <code id="status-command">lidon status</code>
               <button type="button" class="copy icon-button" aria-label="{{copy}}" title="{{copy}}" data-copied="{{copied}}" data-failed="{{copyFailed}}" hidden>
                 {{icon:copy}}{{icon:check}}
               </button>
@@ -149,7 +152,7 @@
     <section id="faq" class="frame section faq" aria-labelledby="faq-title">
       <h2 id="faq-title">{{faqTitle}}</h2>
       <div class="questions">
-          <details>
+          <details id="install" open>
             <summary>{{installTitle}}{{icon:plus}}</summary>
             <p>{{installBody}}</p>
             <p>{{platform}} · {{universal}}</p>
@@ -157,6 +160,15 @@
               <a href="{{downloadUrl}}">{{download}}</a>
               <a href="{{notesUrl}}">{{releaseNotes}}</a>
               <a href="{{downloadUrl}}.sha256">{{checksum}}</a>
+            </div>
+            <h3 id="homebrew" tabindex="-1">{{brewTitle}}</h3>
+            <p>{{brewBody}}</p>
+            <div class="terminal command">
+              <code id="brew-command">brew install --cask ultimatevegance/tap/lidon</code>
+              <button type="button" class="copy icon-button" aria-label="{{copy}}: Homebrew" title="{{copy}}" data-copied="{{copied}}" data-failed="{{copyFailed}}" hidden>
+                {{icon:copy}}{{icon:check}}
+              </button>
+              <span class="copy-message" role="status"></span>
             </div>
           </details>{{questions}}
       </div>

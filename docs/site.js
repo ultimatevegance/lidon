@@ -114,22 +114,41 @@
     if (!root.hasAttribute("data-manual-theme")) setTheme(e.matches)
   })
 
-  const copy = $(".copy")
-  const message = $(".copy-message")
-  let timeout
-  copy.hidden = !navigator.clipboard
-  copy.addEventListener("click", async () => {
-    clearTimeout(timeout)
-    try {
-      await navigator.clipboard.writeText("lidon status")
-      copy.classList.add("success")
-      message.textContent = copy.dataset.copied
-    } catch {
-      message.textContent = copy.dataset.failed
-    }
-    timeout = setTimeout(() => {
+  // Leave installation instructions expanded when scripts are unavailable.
+  const install = $("#install")
+  const brew = $("#homebrew")
+  function revealBrew() {
+    install.open = true
+    brew.focus({preventScroll:true})
+  }
+  if (location.hash === "#homebrew") revealBrew()
+  else install.open = false
+  $('.release-row a').addEventListener("click", e => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealBrew()
+  })
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#homebrew") revealBrew()
+  })
+
+  document.querySelectorAll(".command").forEach(row => {
+    const copy = row.querySelector("button")
+    const message = row.querySelector(".copy-message")
+    let timeout
+    copy.hidden = !navigator.clipboard?.writeText
+    copy.addEventListener("click", async () => {
+      clearTimeout(timeout)
       copy.classList.remove("success")
-      message.textContent = ""
-    }, 2500)
+      try {
+        await navigator.clipboard.writeText(row.querySelector("code").textContent)
+        copy.classList.add("success")
+        message.textContent = copy.dataset.copied
+      } catch {
+        message.textContent = copy.dataset.failed
+      }
+      timeout = setTimeout(() => {
+        copy.classList.remove("success")
+        message.textContent = ""
+      }, 2500)
+    })
   })
 })()

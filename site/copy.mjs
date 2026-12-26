@@ -33,6 +33,8 @@ export const locales = {
     output: ["Power: 82% (Battery)", "Thermal State: Cool", "Hostname: studio.local", "Listening"],
     faqTitle: "Frequently asked questions",
     installTitle: "How do I install LidOn?",
+    brewTitle: "Install with Homebrew",
+    brewBody: "If you installed LidOn manually, quit it and move the old copy out of Applications first. Then run this command in Terminal:",
     installBody: "Click “Download for Mac” to get the ZIP file. Unzip it, drag LidOn to the Applications folder, then open it. Look for the shield icon in the menu bar. LidOn is a closed-source app signed with a Developer ID certificate and notarized by Apple.",
     questions: [
       ["Do I need an external monitor?", "No. With Closed-Lid Awake enabled, your MacBook can stay awake on battery or AC power without an external display. This mode disables system sleep even while the lid is open."],
@@ -85,6 +87,8 @@ export const locales = {
     output: ["电源: 82% (电池供电)", "温度状态: 温度正常", "主机名: studio.local", "正在监听"],
     faqTitle: "常见问题",
     installTitle: "如何安装 LidOn？",
+    brewTitle: "使用 Homebrew 安装",
+    brewBody: "如果之前手动安装过 LidOn，请先退出 LidOn，并将原来的副本移出「应用程序」文件夹。然后在「终端」中运行以下命令：",
     installBody: "点击「下载 Mac 版」获取 ZIP 文件。解压后，将 LidOn 拖到「应用程序」文件夹并打开，就能在菜单栏看到盾牌图标。LidOn 是一款闭源应用，已使用 Developer ID 证书签名并通过 Apple 公证。",
     questions: [
       ["合盖后必须连接外接显示器吗？", "不需要。开启「合盖不休眠」后，无论接入电源还是使用电池，MacBook 都可以在没有外接显示器的情况下保持运行。开盖时，这个选项也会禁用系统休眠。"],
@@ -137,6 +141,8 @@ export const locales = {
     output: ["電源: 82% (電池供電)", "溫度狀態: 溫度正常", "主機名稱: studio.local", "正在監聽"],
     faqTitle: "常見問題",
     installTitle: "如何安裝 LidOn？",
+    brewTitle: "使用 Homebrew 安裝",
+    brewBody: "如果之前手動安裝過 LidOn，請先結束 LidOn，並將原來的副本移出「應用程式」檔案夾。接著在「終端機」中執行以下指令：",
     installBody: "按一下「下載 Mac 版」取得 ZIP 檔案。解壓縮後，將 LidOn 拖到「應用程式」檔案夾並開啟，就能在選單列看到盾牌圖像。LidOn 是一款閉源 App，已使用 Developer ID 憑證簽署並通過 Apple 公證。",
     questions: [
       ["闔蓋後需要外接顯示器嗎？", "不需要。開啟「闔蓋不休眠」後，無論接上電源或使用電池，MacBook 都可以在不外接顯示器的情況下保持運作。開蓋時，這個選項也會停用系統睡眠。"],
@@ -189,6 +195,8 @@ export const locales = {
     output: ["電源: 82% (バッテリー)", "温度状態: 温度正常", "ホスト名: studio.local", "待ち受け中"],
     faqTitle: "よくある質問",
     installTitle: "LidOn をインストールするには？",
+    brewTitle: "Homebrew でインストール",
+    brewBody: "手動でインストールした場合は、まず LidOn を終了し、以前の LidOn を「アプリケーション」フォルダの外に移動してください。その後、「ターミナル」で次のコマンドを実行します。",
     installBody: "「Mac 版を入手」をクリックして ZIP ファイルをダウンロードします。解凍後、LidOn を「アプリケーション」フォルダにドラッグして開くと、メニューバーに盾のアイコンが表示されます。LidOn はクローズドソースのアプリで、Developer ID 証明書で署名され、Apple の公証を受けています。",
     questions: [
       ["外部ディスプレイは必要ですか？", "必要ありません。「蓋を閉じても維持」をオンにすると、電源接続時もバッテリー駆動時も、外部ディスプレイなしで MacBook を使い続けられます。蓋を開けている間もシステムのスリープは無効になります。"],

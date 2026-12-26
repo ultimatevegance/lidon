@@ -8,6 +8,12 @@ LidOn is a macOS menu bar app that keeps your MacBook awake with the lid closed.
 
 Requires macOS 14 or later on Apple silicon or Intel. Unzip the download, move LidOn to Applications, then open it from there. The app is signed with Developer ID and notarized by Apple.
 
+**Install with Homebrew:** If you installed LidOn manually, quit it and move the old copy out of Applications first. Then run this command in Terminal:
+
+```sh
+brew install --cask ultimatevegance/tap/lidon
+```
+
 Turn off Closed-Lid Awake and confirm normal sleep has been restored before putting your MacBook in a bag. The setting can persist after you quit LidOn.
 
 LidOn is closed source. This Git repository and GitHub’s automatic “Source code” archives contain only the website and release automation. The website uses sample data and never reads your Mac’s power settings or network configuration.

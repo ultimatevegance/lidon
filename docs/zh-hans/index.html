@@ -75,7 +75,10 @@
           <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下载 Mac 版</a>
           <a class="button secondary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>体验合盖演示</a>
         </div>
-        <p id="release-info">v1.0.0 · ZIP 2.2 MB · 已通过 Apple 公证</p>
+        <p class="release-row">
+          <span id="release-info">v1.0.0 · ZIP 2.2 MB · 已通过 Apple 公证</span>
+          <a href="#homebrew" aria-label="使用 Homebrew 安装">Homebrew <svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chevron"></use></svg></a>
+        </p>
       </div>
       <div class="presentation">
         <div class="menu-strip" aria-hidden="true">
@@ -157,7 +160,7 @@
           <div class="terminal">
             <div class="terminal-bar"><span aria-hidden="true"></span>终端 · 示例输出</div>
             <div class="command">
-              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <code id="status-command">lidon status</code>
               <button type="button" class="copy icon-button" aria-label="复制命令" title="复制命令" data-copied="已复制" data-failed="请选择命令后手动复制。" hidden>
                 <svg class="icon copy" aria-hidden="true" width="24" height="24"><use href="../icons.svg#copy"></use></svg><svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg>
               </button>
@@ -175,7 +178,7 @@ VNC (5900): 正在监听</pre>
     <section id="faq" class="frame section faq" aria-labelledby="faq-title">
       <h2 id="faq-title">常见问题</h2>
       <div class="questions">
-          <details>
+          <details id="install" open>
             <summary>如何安装 LidOn？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
             <p>点击「下载 Mac 版」获取 ZIP 文件。解压后，将 LidOn 拖到「应用程序」文件夹并打开，就能在菜单栏看到盾牌图标。LidOn 是一款闭源应用，已使用 Developer ID 证书签名并通过 Apple 公证。</p>
             <p>适用于 macOS 14 及以上版本 · 支持搭载 Apple 芯片或 Intel 处理器的 Mac</p>
@@ -183,6 +186,15 @@ VNC (5900): 正在监听</pre>
               <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip">下载 Mac 版</a>
               <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.0">版本说明</a>
               <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip.sha256">下载 SHA-256 校验和文件</a>
+            </div>
+            <h3 id="homebrew" tabindex="-1">使用 Homebrew 安装</h3>
+            <p>如果之前手动安装过 LidOn，请先退出 LidOn，并将原来的副本移出「应用程序」文件夹。然后在「终端」中运行以下命令：</p>
+            <div class="terminal command">
+              <code id="brew-command">brew install --cask ultimatevegance/tap/lidon</code>
+              <button type="button" class="copy icon-button" aria-label="复制命令: Homebrew" title="复制命令" data-copied="已复制" data-failed="请选择命令后手动复制。" hidden>
+                <svg class="icon copy" aria-hidden="true" width="24" height="24"><use href="../icons.svg#copy"></use></svg><svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg>
+              </button>
+              <span class="copy-message" role="status"></span>
             </div>
           </details>
           <details>
