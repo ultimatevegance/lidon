@@ -1,0 +1,109 @@
+name: LidOn release and website
+run-name: ${{ inputs.release_id && format('Publish LidOn draft {0}', inputs.release_id) || 'Deploy LidOn website' }}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: "Draft release ID (leave both inputs empty to redeploy the website)"
+        type: string
+      sha256:
+        description: "SHA-256 of the notarized ZIP on the local Mac"
+        type: string
+
+permissions: {}
+concurrency:
+  group: lidon-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'ultimatevegance/lidon' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && (inputs.release_id != '' || inputs.sha256 != '')
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the draft ZIP, attach its checksum and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          ZIP_SHA256: ${{ inputs.sha256 }}
+        run: python3 site/release.py publish
+
+  website:
+    needs: publish
+    if: >-
+      !cancelled() && github.repository == 'ultimatevegance/lidon' && github.ref == 'refs/heads/main' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      download: ${{ steps.release.outputs.download }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the anonymous download and Apple notarization
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          ZIP_SHA256: ${{ inputs.sha256 }}
+        run: python3 site/release.py site
+      - name: Generate all four languages
+        if: steps.release.outputs.metadata != ''
+        env:
+          LIDON_RELEASE: ${{ steps.release.outputs.metadata }}
+        run: node site/build.mjs
+      - name: Upload only the static website
+        if: steps.release.outputs.metadata != ''
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs
+
+  deploy:
+    needs: website
+    if: "!cancelled() && needs.website.result == 'success' && needs.website.outputs.download != ''"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check the live download and checksum links
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          DOWNLOAD: ${{ needs.website.outputs.download }}
+        run: |
+          for locale in '' en/ zh-hans/ zh-hant/ ja/; do
+            url="${SITE%/}/${locale}?deploy=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            for attempt in 1 2 3 4 5; do
+              if curl -q -fsSL --proto '=https' --max-time 20 "$url-$attempt" -o page.html &&
+                 grep -Fq "href=\"$DOWNLOAD\"" page.html &&
+                 grep -Fq "href=\"$DOWNLOAD.sha256\"" page.html; then
+                break
+              fi
+              if [[ "$attempt" == 5 ]]; then
+                echo "::error::Download links unavailable at $url"
+                exit 1
+              fi
+              sleep 5
+            done
+          done
+          echo "Verified all five pages: $DOWNLOAD" >> "$GITHUB_STEP_SUMMARY"

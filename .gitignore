@@ -1,7 +1,12 @@
-# Only the website belongs in this repository.
+# Website and release verification only. Application builds go to Releases.
 /*
 !/.gitignore
 !/README.md
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/release.yml
 !/site/
 !/docs/
 
@@ -9,6 +14,7 @@
 !/site/build.mjs
 !/site/copy.mjs
 !/site/page.html
+!/site/release.py
 
 /docs/*
 !/docs/.nojekyll
