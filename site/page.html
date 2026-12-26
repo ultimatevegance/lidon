@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-locale="{{id}}"{{entry}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a3d4f0">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <meta property="og:site_name" content="LidOn">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:locale" content="{{og}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-{{id}}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{preview}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{root}}assets/favicon.png">
+  <link rel="apple-touch-icon" href="{{root}}assets/lidon.png">
+  <script src="{{root}}boot.js"></script>
+  <link rel="stylesheet" href="{{root}}site.css">
+  <script defer src="{{root}}site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{skip}}</a>
+  <div class="scenery">
+    <header class="header frame">
+      <a class="brand" href="#top" aria-label="{{home}}">
+        <img src="{{root}}assets/lidon.png" width="50" height="50" alt="">LidOn
+      </a>
+      <nav id="navigation" aria-label="{{nav}}">
+        <a href="#demo">{{demo}}</a>
+        <a href="#features">{{features}}</a>
+        <a href="#faq">{{faq}}</a>
+        <a href="#contact">{{feedback}}</a>
+      </nav>
+      <div class="tools">
+        <details class="languages">
+          <summary>
+            {{icon:globe}}<span class="sr-only">{{language}}: </span><span class="current-language">{{name}}</span>{{icon:chevron}}
+          </summary>
+          <div class="choices">
+            {{languages}}
+            <a class="automatic" href="{{root}}" data-language="auto">{{system}}</a>
+          </div>
+        </details>
+        <button type="button" class="theme icon-button" aria-label="{{theme}}" aria-pressed="false" title="{{theme}}" hidden>
+          {{icon:moon}}{{icon:sun}}
+        </button>
+        <button type="button" class="nav-toggle icon-button" aria-controls="navigation" aria-expanded="false" aria-label="{{menu}}" hidden>
+          {{icon:menu}}{{icon:close}}
+        </button>
+      </div>
+    </header>
+    <section class="hero frame" id="main" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="platform">{{icon:mac}}{{platform}}</p>
+        <h1 id="hero-title">{{line1}}<br>{{line2}}</h1>
+        <p class="description">{{intro}}</p>
+        <div class="action-row">
+          <a class="button primary" href="#demo">{{icon:play}}{{tryDemo}}</a>
+          <a class="button secondary" href="{{root}}assets/{{id}}-closed-light.webp" data-gallery>{{icon:pictures}}{{gallery}}</a>
+        </div>
+      </div>
+      <div class="presentation">
+        <div class="menu-strip" aria-hidden="true">
+          {{icon:bluetooth}}{{icon:sound}}<span class="selected">{{icon:badge}}</span>{{icon:battery}}{{icon:wifi}}{{icon:search}}{{icon:center}}<span>9:41</span>
+        </div>
+        <a class="shot" href="{{root}}assets/{{id}}-closed-light.webp" data-gallery aria-label="{{gallery}}">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="{{root}}assets/{{id}}-closed-dark.webp">
+            <img src="{{root}}assets/{{id}}-closed-light.webp" width="784" height="{{imageHeight}}" fetchpriority="high" alt="{{preview}}">
+          </picture>
+          <span class="zoom">{{icon:expand}}</span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section id="demo" class="frame demo section" aria-labelledby="demo-title">
+      <div class="demo-text">
+        <p class="kicker">{{icon:cursor}}{{demoLabel}}</p>
+        <h2 id="demo-title">{{demoTitle}}</h2>
+        <p>{{demoBody}}</p>
+        <div class="demo-choices">
+          <label class="toggle">
+            <input type="checkbox" role="switch" id="keep-awake" checked>
+            <span class="switch"></span>
+            {{control}}
+          </label>
+          <label class="button primary lid-control">
+            <input class="sr-only" type="checkbox" id="toggle-lid">
+            {{icon:mac}}<span class="when-open">{{shut}}</span><span class="when-shut">{{open}}</span>
+          </label>
+        </div>
+        <p class="fine">{{demoNote}}</p>
+      </div>
+      <div class="experiment">
+        <div class="machine" aria-hidden="true">
+          <div class="case">
+            <div class="screen"><div class="wall"><img src="{{root}}assets/lidon.png" loading="lazy" alt="" width="64" height="64"></div></div>
+          </div>
+          <div class="deck">{{icon:badge}}</div>
+          <div class="edge"></div>
+        </div>
+        <p class="state" role="status">
+          <span class="sr-only when-shut">{{closed}}. </span><span class="sr-only when-open">{{screen}}. </span>
+          <span class="pulse"></span>
+          <span class="working">{{awake}} <span>·</span> {{running}}</span>
+          <span class="sleeping">{{asleep}} <span>·</span> {{paused}}</span>
+        </p>
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <div class="frame section">
+        <div class="section-intro">
+          <h2 id="features-title">{{featuresTitle}}</h2>
+          <p>{{featuresBody}}</p>
+        </div>
+        <div class="columns">{{columns}}
+        </div>
+        <div class="cli">
+          <div>
+            <h3>{{cliTitle}}</h3>
+            <p>{{cliBody}}</p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span aria-hidden="true"></span>{{terminal}} · {{sample}}</div>
+            <div class="command">
+              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <button type="button" class="copy icon-button" aria-label="{{copy}}" title="{{copy}}" data-copied="{{copied}}" data-failed="{{copyFailed}}" hidden>
+                {{icon:copy}}{{icon:check}}
+              </button>
+              <span class="copy-message" role="status"></span>
+            </div>
+            <pre>{{terminalLines}}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="frame section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{{faqTitle}}</h2>
+      <div class="questions">{{questions}}
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="feedback-title">
+      <div class="frame">
+        <div>
+          <h2 id="feedback-title">{{feedbackTitle}}</h2>
+          <p>{{feedbackNote}}</p>
+        </div>
+        <a class="button primary" href="https://github.com/ultimatevegance/lidon/issues/new" rel="noopener noreferrer" target="_blank">{{send}}{{icon:external}}</a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="brand" href="#top" aria-label="{{home}}"><img src="{{root}}assets/lidon.png" loading="lazy" width="40" height="40" alt="">LidOn</a>
+    <small>© 2026 LidOn. {{copyright}}</small>
+    <a href="#top">{{top}}{{icon:up}}</a>
+  </footer>
+  <dialog id="gallery" aria-label="{{gallery}}">
+    <div class="viewer">
+      <button type="button" autofocus class="exit icon-button" aria-label="{{close}}">{{icon:close}}</button>
+      <div class="stage">
+        <img id="large-shot" src="{{root}}assets/{{id}}-closed-light.webp" loading="lazy" width="784" height="{{imageHeight}}" alt="">
+      </div>
+      <div class="viewer-info">
+        <button type="button" class="icon-button prev" aria-label="{{previous}}">{{icon:left}}</button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          {{captions}}
+          <span class="position"></span>
+        </div>
+        <button type="button" class="icon-button next" aria-label="{{next}}">{{icon:right}}</button>
+      </div>
+      <p class="sample">{{sampleShots}}</p>
+    </div>
+  </dialog>
+</body>
+</html>

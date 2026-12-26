@@ -1,0 +1,69 @@
+import assert from "node:assert/strict"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { locales } from "./copy.mjs"
+
+const base = "https://ultimatevegance.github.io/lidon/"
+const out = new URL("../docs/", import.meta.url)
+const template = readFileSync(new URL("page.html", import.meta.url), "utf8")
+const ids = Object.keys(locales)
+const modes = ["closed", "open", "safety"]
+const featureIcons = ["timer", "connect", "shield"]
+const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;")
+const langs = ids.map(id => `<link rel="alternate" hreflang="${locales[id].lang}" href="${base}${id}/">`)
+langs.push(`<link rel="alternate" hreflang="x-default" href="${base}">`)
+
+function page(path) {
+  const id = path || "en"
+  const t = locales[id]
+  assert.deepEqual(Object.keys(t).sort(), Object.keys(locales.en).sort(), `Check ${id} translations`)
+  assert.equal(t.shots.length, modes.length)
+  assert.equal(t.details.length, featureIcons.length)
+  assert.equal(t.output.length, 4)
+  const root = path ? "../" : "./"
+  const svg = name => `<svg class="icon ${name}" aria-hidden="true" width="24" height="24"><use href="${root}icons.svg#${name}"></use></svg>`
+  const strings = Object.fromEntries(Object.entries(t).filter(([,v]) => typeof v === "string").map(([k,v]) => [k, escape(v)]))
+  const values = {
+    ...strings, root, id, url: base + id + "/",
+    entry: path ? "" : " data-auto-language",
+    imageHeight: id.startsWith("zh") ? "1150" : "1162",
+    alternates: langs.join("\n  "),
+    languages: ids.map(key => {
+      const selected = key === id ? ' aria-current="page"' : ""
+      return `<a data-language="${key}" lang="${locales[key].lang}" hreflang="${locales[key].lang}" href="${root}${key}/"${selected}>${escape(locales[key].name)}${key === id ? svg("check") : ""}</a>`
+    }).join("\n            "),
+    columns: t.details.map(([title,body],i) => `
+          <article>
+            ${svg(featureIcons[i])}
+            <h3>${escape(title)}</h3>
+            <p>${escape(body)}</p>
+          </article>`).join(""),
+    questions: t.questions.map(([q,a]) => `
+          <details>
+            <summary>${escape(q)}${svg("plus")}</summary>
+            <p>${escape(a)}</p>
+          </details>`).join(""),
+    cliBody: strings.cliBody.replace("lidon status", "<code>lidon status</code>"),
+    terminalLines: [...t.output.slice(0,3), `SSH (22): ${t.output[3]}`, `VNC (5900): ${t.output[3]}`].map(escape).join("\n"),
+    captions: t.shots.map(([title,desc],i) =>
+      `<div data-mode="${modes[i]}"${i ? " hidden" : ""}><h3>${escape(title)}</h3><p>${escape(desc)}</p></div>`
+    ).join("\n          "),
+  }
+  return template.replace(/\{\{([\w-]+)(?::([\w-]+))?\}\}/g, (_,key,param) => {
+    if (key === "icon") return svg(param)
+    assert.ok(Object.hasOwn(values, key),`Unknown template variable: ${key}`)
+    return values[key]
+  })
+}
+
+for (const id of ["", ...ids]) {
+  const dir = new URL(id ? id + "/" : "./", out)
+  mkdirSync(dir, {recursive:true})
+  writeFileSync(new URL("index.html", dir), page(id))
+}
+const links = ids.map(id => `  <url><loc>${base}${id}/</loc></url>`).join("\n")
+writeFileSync(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${links}
+</urlset>
+`)

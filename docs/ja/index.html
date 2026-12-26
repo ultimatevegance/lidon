@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja" data-locale="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a3d4f0">
+  <title>LidOn for Mac — MacBook を閉じてもスリープさせない</title>
+  <meta name="description" content="MacBook を閉じたままビルドを続け、SSH や画面共有でアクセス。LidOn のメニューバー操作、タイマー、バッテリー保護をブラウザで体験できます。">
+  <link rel="canonical" href="https://ultimatevegance.github.io/lidon/ja/">
+  <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ultimatevegance.github.io/lidon/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://ultimatevegance.github.io/lidon/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://ultimatevegance.github.io/lidon/">
+  <meta property="og:site_name" content="LidOn">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LidOn for Mac — MacBook を閉じてもスリープさせない">
+  <meta property="og:description" content="MacBook を閉じたままビルドを続け、SSH や画面共有でアクセス。LidOn のメニューバー操作、タイマー、バッテリー保護をブラウザで体験できます。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://ultimatevegance.github.io/lidon/ja/">
+  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-ja.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LidOn のメニューバー。閉じたままのスリープ防止が有効で、SSH と画面共有のポートが待機中です。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/lidon.png">
+  <script src="../boot.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="scenery">
+    <header class="header frame">
+      <a class="brand" href="#top" aria-label="LidOn ホーム">
+        <img src="../assets/lidon.png" width="50" height="50" alt="">LidOn
+      </a>
+      <nav id="navigation" aria-label="ナビゲーション">
+        <a href="#demo">デモ</a>
+        <a href="#features">機能</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact">フィードバック</a>
+      </nav>
+      <div class="tools">
+        <details class="languages">
+          <summary>
+            <svg class="icon globe" aria-hidden="true" width="24" height="24"><use href="../icons.svg#globe"></use></svg><span class="sr-only">言語: </span><span class="current-language">日本語</span><svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chevron"></use></svg>
+          </summary>
+          <div class="choices">
+            <a data-language="en" lang="en" hreflang="en" href="../en/">English</a>
+            <a data-language="zh-hans" lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/">简体中文</a>
+            <a data-language="zh-hant" lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+            <a data-language="ja" lang="ja" hreflang="ja" href="../ja/" aria-current="page">日本語<svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg></a>
+            <a class="automatic" href="../" data-language="auto">ブラウザに合わせる</a>
+          </div>
+        </details>
+        <button type="button" class="theme icon-button" aria-label="ダークモード" aria-pressed="false" title="ダークモード" hidden>
+          <svg class="icon moon" aria-hidden="true" width="24" height="24"><use href="../icons.svg#moon"></use></svg><svg class="icon sun" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sun"></use></svg>
+        </button>
+        <button type="button" class="nav-toggle icon-button" aria-controls="navigation" aria-expanded="false" aria-label="メニュー" hidden>
+          <svg class="icon menu" aria-hidden="true" width="24" height="24"><use href="../icons.svg#menu"></use></svg><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg>
+        </button>
+      </div>
+    </header>
+    <section class="hero frame" id="main" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>macOS 14 以降に対応</p>
+        <h1 id="hero-title">閉じても、<br>つながる。</h1>
+        <p class="description">LidOn は、蓋を閉じても MacBook のスリープを防ぐメニューバーアプリです。外部ディスプレイなしでビルドを続け、SSH や画面共有で接続できます。</p>
+        <div class="action-row">
+          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>デモを試す</a>
+          <a class="button secondary" href="../assets/ja-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pictures"></use></svg>画面を見る</a>
+        </div>
+      </div>
+      <div class="presentation">
+        <div class="menu-strip" aria-hidden="true">
+          <svg class="icon bluetooth" aria-hidden="true" width="24" height="24"><use href="../icons.svg#bluetooth"></use></svg><svg class="icon sound" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sound"></use></svg><span class="selected"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="../icons.svg#badge"></use></svg></span><svg class="icon battery" aria-hidden="true" width="24" height="24"><use href="../icons.svg#battery"></use></svg><svg class="icon wifi" aria-hidden="true" width="24" height="24"><use href="../icons.svg#wifi"></use></svg><svg class="icon search" aria-hidden="true" width="24" height="24"><use href="../icons.svg#search"></use></svg><svg class="icon center" aria-hidden="true" width="24" height="24"><use href="../icons.svg#center"></use></svg><span>9:41</span>
+        </div>
+        <a class="shot" href="../assets/ja-closed-light.webp" data-gallery aria-label="画面を見る">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/ja-closed-dark.webp">
+            <img src="../assets/ja-closed-light.webp" width="784" height="1162" fetchpriority="high" alt="LidOn のメニューバー。閉じたままのスリープ防止が有効で、SSH と画面共有のポートが待機中です。">
+          </picture>
+          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section id="demo" class="frame demo section" aria-labelledby="demo-title">
+      <div class="demo-text">
+        <p class="kicker"><svg class="icon cursor" aria-hidden="true" width="24" height="24"><use href="../icons.svg#cursor"></use></svg>操作デモ</p>
+        <h2 id="demo-title">この MacBook を閉じてみましょう。</h2>
+        <p>Mac でビルドを実行中です。蓋を閉じてから「蓋を閉じても維持」を切り替えると、ビルドがいつ止まるかを確認できます。</p>
+        <div class="demo-choices">
+          <label class="toggle">
+            <input type="checkbox" role="switch" id="keep-awake" checked>
+            <span class="switch"></span>
+            蓋を閉じても維持
+          </label>
+          <label class="button primary lid-control">
+            <input class="sr-only" type="checkbox" id="toggle-lid">
+            <svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="when-open">蓋を閉じる</span><span class="when-shut">蓋を開ける</span>
+          </label>
+        </div>
+        <p class="fine">ブラウザ上のデモです。デバイスの設定は変わりません。</p>
+      </div>
+      <div class="experiment">
+        <div class="machine" aria-hidden="true">
+          <div class="case">
+            <div class="screen"><div class="wall"><img src="../assets/lidon.png" loading="lazy" alt="" width="64" height="64"></div></div>
+          </div>
+          <div class="deck"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="../icons.svg#badge"></use></svg></div>
+          <div class="edge"></div>
+        </div>
+        <p class="state" role="status">
+          <span class="sr-only when-shut">蓋は閉じています. </span><span class="sr-only when-open">蓋は開いています. </span>
+          <span class="pulse"></span>
+          <span class="working">Mac は動作中 <span>·</span> ビルド実行中</span>
+          <span class="sleeping">Mac はスリープ中 <span>·</span> ビルド一時停止中</span>
+        </p>
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <div class="frame section">
+        <div class="section-intro">
+          <h2 id="features-title">メニューバーで、ひと目で確認。</h2>
+          <p>席を離れる前に、タイマーを設定し、接続先をコピーして、バッテリー残量を確認できます。</p>
+        </div>
+        <div class="columns">
+          <article>
+            <svg class="icon timer" aria-hidden="true" width="24" height="24"><use href="../icons.svg#timer"></use></svg>
+            <h3>時間を指定</h3>
+            <p>30 分から 8 時間まで、または手動でオフにするまでスリープを防止。蓋を開けたまま、画面だけをスリープさせることもできます。</p>
+          </article>
+          <article>
+            <svg class="icon connect" aria-hidden="true" width="24" height="24"><use href="../icons.svg#connect"></use></svg>
+            <h3>別のデバイスから接続</h3>
+            <p>LAN と Tailscale のアドレスを表示。SSH コマンドや画面共有の URL をコピーし、蓋を閉じる前に別のデバイスから接続を確認してください。</p>
+          </article>
+          <article>
+            <svg class="icon shield" aria-hidden="true" width="24" height="24"><use href="../icons.svg#shield"></use></svg>
+            <h3>バッテリーと温度を監視</h3>
+            <p>バッテリー残量が設定値まで下がるか、macOS が深刻な過熱を報告すると、LidOn は通常のスリープ設定への復帰を試みます。自動復帰には事前の許可が必要です。</p>
+          </article>
+        </div>
+        <div class="cli">
+          <div>
+            <h3>SSH から状態を確認。</h3>
+            <p>「設定 → 安全・CLI」から任意のコマンドラインツールをインストール。リモート接続中も、<code>lidon status</code> でスリープ設定、バッテリー、ローカルサービスの状態を確認できます。</p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span aria-hidden="true"></span>ターミナル · 出力例</div>
+            <div class="command">
+              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <button type="button" class="copy icon-button" aria-label="コマンドをコピー" title="コマンドをコピー" data-copied="コピーしました" data-failed="コマンドを選択してコピーしてください。" hidden>
+                <svg class="icon copy" aria-hidden="true" width="24" height="24"><use href="../icons.svg#copy"></use></svg><svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg>
+              </button>
+              <span class="copy-message" role="status"></span>
+            </div>
+            <pre>電源: 82% (バッテリー)
+温度状態: 温度正常
+ホスト名: studio.local
+SSH (22): 待ち受け中
+VNC (5900): 待ち受け中</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="frame section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <div class="questions">
+          <details>
+            <summary>外部ディスプレイは必要ですか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>必要ありません。「蓋を閉じても維持」をオンにすると、電源接続時もバッテリー駆動時も、外部ディスプレイなしで MacBook を使い続けられます。蓋を開けている間もシステムのスリープは無効になります。</p>
+          </details>
+          <details>
+            <summary>管理者の承認が必要なのはなぜですか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>蓋を開けた状態でアイドル時のスリープを防ぐだけなら、承認は不要です。閉じた状態のスリープ設定を変更するには管理者の承認が必要です。パスワードレス制御を許可すると、同じアカウントで動作するほかの App も、この設定のオンとオフをパスワードなしで行えます。「設定 → 安全・CLI」で取り消せます。</p>
+          </details>
+          <details>
+            <summary>リモートアクセスも自動で設定されますか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>macOS の共有設定で「リモートログイン」または「画面共有」を有効にし、デバイス間で通信できることを確認してください。LidOn はアドレスを表示し、ローカルのポート 22 と 5900 を確認します。ポートが待機中でも別のデバイスから接続できるとは限りません。</p>
+          </details>
+          <details>
+            <summary>蓋を閉じてすぐにバッグに入れても大丈夫ですか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>バッグに入れる前に「蓋を閉じても維持」をオフにして、通常のスリープ設定に戻ったことを確認してください。App の終了後も設定が残る場合があります。タイマー、低バッテリー保護（初期値 20%）、温度監視には LidOn の起動が必要です。</p>
+          </details>
+          <details>
+            <summary>どこからダウンロードできますか？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>LidOn は macOS 14 以降に対応するクローズドソースの App です。現在開発中で、一般向けのダウンロードはまだありません。インストールせずに、このサイトでデモと画面をご覧いただけます。</p>
+          </details>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="feedback-title">
+      <div class="frame">
+        <div>
+          <h2 id="feedback-title">LidOn についてのご質問は？</h2>
+          <p>GitHub への投稿は公開されます。個人情報やネットワークアドレスは記載しないでください。</p>
+        </div>
+        <a class="button primary" href="https://github.com/ultimatevegance/lidon/issues/new" rel="noopener noreferrer" target="_blank">フィードバックを送る<svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="brand" href="#top" aria-label="LidOn ホーム"><img src="../assets/lidon.png" loading="lazy" width="40" height="40" alt="">LidOn</a>
+    <small>© 2026 LidOn. All rights reserved.</small>
+    <a href="#top">ページ上部へ<svg class="icon up" aria-hidden="true" width="24" height="24"><use href="../icons.svg#up"></use></svg></a>
+  </footer>
+  <dialog id="gallery" aria-label="画面を見る">
+    <div class="viewer">
+      <button type="button" autofocus class="exit icon-button" aria-label="閉じる"><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg></button>
+      <div class="stage">
+        <img id="large-shot" src="../assets/ja-closed-light.webp" loading="lazy" width="784" height="1162" alt="">
+      </div>
+      <div class="viewer-info">
+        <button type="button" class="icon-button prev" aria-label="前の画面"><svg class="icon left" aria-hidden="true" width="24" height="24"><use href="../icons.svg#left"></use></svg></button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <div data-mode="closed"><h3>蓋を閉じても維持</h3><p>オレンジ色の盾は、システムのスリープが無効なことを示します。</p></div>
+          <div data-mode="open" hidden><h3>蓋を開けた状態</h3><p>作業を続けたまま、画面だけをスリープさせられます。</p></div>
+          <div data-mode="safety" hidden><h3>安全・CLI</h3><p>バッテリーのしきい値を調整し、権限を確認したり、CLI をインストールしたりできます。</p></div>
+          <span class="position"></span>
+        </div>
+        <button type="button" class="icon-button next" aria-label="次の画面"><svg class="icon right" aria-hidden="true" width="24" height="24"><use href="../icons.svg#right"></use></svg></button>
+      </div>
+      <p class="sample">画面のデバイス情報とネットワーク情報は表示例です。</p>
+    </div>
+  </dialog>
+</body>
+</html>

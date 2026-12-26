@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-locale="zh-hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a3d4f0">
+  <title>LidOn for Mac — 合上盖子，保持连接</title>
+  <meta name="description" content="LidOn 是一款 macOS 菜单栏应用，让 MacBook 合盖后继续运行。了解 SSH、屏幕共享、定时防休眠、低电量与过热保护，在线体验合盖演示。">
+  <link rel="canonical" href="https://ultimatevegance.github.io/lidon/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ultimatevegance.github.io/lidon/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://ultimatevegance.github.io/lidon/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://ultimatevegance.github.io/lidon/">
+  <meta property="og:site_name" content="LidOn">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LidOn for Mac — 合上盖子，保持连接">
+  <meta property="og:description" content="LidOn 是一款 macOS 菜单栏应用，让 MacBook 合盖后继续运行。了解 SSH、屏幕共享、定时防休眠、低电量与过热保护，在线体验合盖演示。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://ultimatevegance.github.io/lidon/zh-hans/">
+  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-zh-hans.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LidOn 菜单栏面板，合盖不休眠已开启，本机 SSH 与屏幕共享端口正在监听。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/lidon.png">
+  <script src="../boot.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="scenery">
+    <header class="header frame">
+      <a class="brand" href="#top" aria-label="LidOn 首页">
+        <img src="../assets/lidon.png" width="50" height="50" alt="">LidOn
+      </a>
+      <nav id="navigation" aria-label="网站导航">
+        <a href="#demo">交互演示</a>
+        <a href="#features">功能介绍</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">反馈</a>
+      </nav>
+      <div class="tools">
+        <details class="languages">
+          <summary>
+            <svg class="icon globe" aria-hidden="true" width="24" height="24"><use href="../icons.svg#globe"></use></svg><span class="sr-only">语言: </span><span class="current-language">简体中文</span><svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chevron"></use></svg>
+          </summary>
+          <div class="choices">
+            <a data-language="en" lang="en" hreflang="en" href="../en/">English</a>
+            <a data-language="zh-hans" lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" aria-current="page">简体中文<svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg></a>
+            <a data-language="zh-hant" lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+            <a data-language="ja" lang="ja" hreflang="ja" href="../ja/">日本語</a>
+            <a class="automatic" href="../" data-language="auto">跟随浏览器</a>
+          </div>
+        </details>
+        <button type="button" class="theme icon-button" aria-label="深色外观" aria-pressed="false" title="深色外观" hidden>
+          <svg class="icon moon" aria-hidden="true" width="24" height="24"><use href="../icons.svg#moon"></use></svg><svg class="icon sun" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sun"></use></svg>
+        </button>
+        <button type="button" class="nav-toggle icon-button" aria-controls="navigation" aria-expanded="false" aria-label="菜单" hidden>
+          <svg class="icon menu" aria-hidden="true" width="24" height="24"><use href="../icons.svg#menu"></use></svg><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg>
+        </button>
+      </div>
+    </header>
+    <section class="hero frame" id="main" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg>适用于 macOS 14 及以上版本</p>
+        <h1 id="hero-title">合上盖子，<br>保持连接。</h1>
+        <p class="description">在 LidOn 菜单栏面板开启「合盖不休眠」，MacBook 就能合盖编译项目。无需外接显示器，也能通过 SSH 或屏幕共享远程访问。</p>
+        <div class="action-row">
+          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>体验合盖演示</a>
+          <a class="button secondary" href="../assets/zh-hans-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pictures"></use></svg>查看截图</a>
+        </div>
+      </div>
+      <div class="presentation">
+        <div class="menu-strip" aria-hidden="true">
+          <svg class="icon bluetooth" aria-hidden="true" width="24" height="24"><use href="../icons.svg#bluetooth"></use></svg><svg class="icon sound" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sound"></use></svg><span class="selected"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="../icons.svg#badge"></use></svg></span><svg class="icon battery" aria-hidden="true" width="24" height="24"><use href="../icons.svg#battery"></use></svg><svg class="icon wifi" aria-hidden="true" width="24" height="24"><use href="../icons.svg#wifi"></use></svg><svg class="icon search" aria-hidden="true" width="24" height="24"><use href="../icons.svg#search"></use></svg><svg class="icon center" aria-hidden="true" width="24" height="24"><use href="../icons.svg#center"></use></svg><span>9:41</span>
+        </div>
+        <a class="shot" href="../assets/zh-hans-closed-light.webp" data-gallery aria-label="查看截图">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/zh-hans-closed-dark.webp">
+            <img src="../assets/zh-hans-closed-light.webp" width="784" height="1150" fetchpriority="high" alt="LidOn 菜单栏面板，合盖不休眠已开启，本机 SSH 与屏幕共享端口正在监听。">
+          </picture>
+          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section id="demo" class="frame demo section" aria-labelledby="demo-title">
+      <div class="demo-text">
+        <p class="kicker"><svg class="icon cursor" aria-hidden="true" width="24" height="24"><use href="../icons.svg#cursor"></use></svg>交互演示</p>
+        <h2 id="demo-title">试着把这台 MacBook 合上。</h2>
+        <p>这台 Mac 正在编译项目。合上盖子，再切换「合盖不休眠」，看看编译会在什么时候暂停。</p>
+        <div class="demo-choices">
+          <label class="toggle">
+            <input type="checkbox" role="switch" id="keep-awake" checked>
+            <span class="switch"></span>
+            合盖不休眠
+          </label>
+          <label class="button primary lid-control">
+            <input class="sr-only" type="checkbox" id="toggle-lid">
+            <svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="when-open">合上盖子</span><span class="when-shut">打开盖子</span>
+          </label>
+        </div>
+        <p class="fine">这是网页模拟，不会更改你的设备设置。</p>
+      </div>
+      <div class="experiment">
+        <div class="machine" aria-hidden="true">
+          <div class="case">
+            <div class="screen"><div class="wall"><img src="../assets/lidon.png" loading="lazy" alt="" width="64" height="64"></div></div>
+          </div>
+          <div class="deck"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="../icons.svg#badge"></use></svg></div>
+          <div class="edge"></div>
+        </div>
+        <p class="state" role="status">
+          <span class="sr-only when-shut">已合盖. </span><span class="sr-only when-open">已开盖. </span>
+          <span class="pulse"></span>
+          <span class="working">Mac 运行中 <span>·</span> 正在编译</span>
+          <span class="sleeping">Mac 已休眠 <span>·</span> 编译已暂停</span>
+        </p>
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <div class="frame section">
+        <div class="section-intro">
+          <h2 id="features-title">打开菜单栏，看看你的 Mac。</h2>
+          <p>离开前，设好防休眠时长，复制连接地址，再确认电量。</p>
+        </div>
+        <div class="columns">
+          <article>
+            <svg class="icon timer" aria-hidden="true" width="24" height="24"><use href="../icons.svg#timer"></use></svg>
+            <h3>按需设置时长</h3>
+            <p>选择 30 分钟到 8 小时，或保持运行直到手动关闭。开盖时，可以让屏幕单独熄灭，后台任务照常进行。</p>
+          </article>
+          <article>
+            <svg class="icon connect" aria-hidden="true" width="24" height="24"><use href="../icons.svg#connect"></use></svg>
+            <h3>从另一台设备接入</h3>
+            <p>查看局域网和 Tailscale 地址，一键复制 SSH 命令或屏幕共享地址。合盖前，先用另一台设备试连。</p>
+          </article>
+          <article>
+            <svg class="icon shield" aria-hidden="true" width="24" height="24"><use href="../icons.svg#shield"></use></svg>
+            <h3>留意电量和温度</h3>
+            <p>电量降到设定阈值，或 macOS 报告严重过热时，运行中的 LidOn 会尝试恢复休眠。无人值守时需要免密授权。</p>
+          </article>
+        </div>
+        <div class="cli">
+          <div>
+            <h3>通过 SSH 查看状态。</h3>
+            <p>在「设置 → 安全与工具」安装可选的命令行工具。远程登录后，运行 <code>lidon status</code> 即可查看休眠模式、电量和本机服务状态。</p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span aria-hidden="true"></span>终端 · 示例输出</div>
+            <div class="command">
+              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <button type="button" class="copy icon-button" aria-label="复制命令" title="复制命令" data-copied="已复制" data-failed="请选择命令后手动复制。" hidden>
+                <svg class="icon copy" aria-hidden="true" width="24" height="24"><use href="../icons.svg#copy"></use></svg><svg class="icon check" aria-hidden="true" width="24" height="24"><use href="../icons.svg#check"></use></svg>
+              </button>
+              <span class="copy-message" role="status"></span>
+            </div>
+            <pre>电源: 82% (电池供电)
+温度状态: 温度正常
+主机名: studio.local
+SSH (22): 正在监听
+VNC (5900): 正在监听</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="frame section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div class="questions">
+          <details>
+            <summary>合盖后必须连接外接显示器吗？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>不需要。开启「合盖不休眠」后，无论接入电源还是使用电池，MacBook 都可以在没有外接显示器的情况下保持运行。开盖时，这个选项也会禁用系统休眠。</p>
+          </details>
+          <details>
+            <summary>为什么需要管理员授权？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>开盖时防止系统因闲置而休眠，无需授权。更改合盖休眠设置需要管理员确认。可选的免密授权只允许当前 macOS 账户免密开启和关闭这项设置，同一账户下的其他程序也能使用这项权限。可在「设置 → 安全与工具」中撤销。</p>
+          </details>
+          <details>
+            <summary>LidOn 会帮我开启远程访问吗？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>请先在 macOS 的共享设置中开启「远程登录」或「屏幕共享」，并确认两台设备的网络互通。LidOn 会显示地址并检查本机端口 22 和 5900。端口正在监听，并不能保证其他设备可以连上。</p>
+          </details>
+          <details>
+            <summary>合盖后可以直接把 MacBook 放进包里吗？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>装包前，请先关闭「合盖不休眠」并确认系统已恢复正常休眠。退出应用后，这项设置仍可能生效。定时、低电量保护（默认 20%）和温度监测都需要 LidOn 保持运行。</p>
+          </details>
+          <details>
+            <summary>在哪里下载 LidOn？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>LidOn 是一款闭源应用，适用于 macOS 14 及以上版本。目前仍在开发中，暂未提供公开下载。你可以先在本站体验演示、查看截图，无需安装。</p>
+          </details>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="feedback-title">
+      <div class="frame">
+        <div>
+          <h2 id="feedback-title">想聊聊 LidOn？</h2>
+          <p>GitHub 反馈会公开显示，请勿填写个人信息或网络地址。</p>
+        </div>
+        <a class="button primary" href="https://github.com/ultimatevegance/lidon/issues/new" rel="noopener noreferrer" target="_blank">提交反馈<svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="brand" href="#top" aria-label="LidOn 首页"><img src="../assets/lidon.png" loading="lazy" width="40" height="40" alt="">LidOn</a>
+    <small>© 2026 LidOn. 保留所有权利。</small>
+    <a href="#top">回到顶部<svg class="icon up" aria-hidden="true" width="24" height="24"><use href="../icons.svg#up"></use></svg></a>
+  </footer>
+  <dialog id="gallery" aria-label="查看截图">
+    <div class="viewer">
+      <button type="button" autofocus class="exit icon-button" aria-label="关闭"><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg></button>
+      <div class="stage">
+        <img id="large-shot" src="../assets/zh-hans-closed-light.webp" loading="lazy" width="784" height="1150" alt="">
+      </div>
+      <div class="viewer-info">
+        <button type="button" class="icon-button prev" aria-label="上一张截图"><svg class="icon left" aria-hidden="true" width="24" height="24"><use href="../icons.svg#left"></use></svg></button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <div data-mode="closed"><h3>合盖不休眠</h3><p>橙色盾牌表示系统休眠已禁用。</p></div>
+          <div data-mode="open" hidden><h3>开盖防休眠</h3><p>让屏幕熄灭，正在进行的任务继续运行。</p></div>
+          <div data-mode="safety" hidden><h3>安全与工具</h3><p>调整低电量保护阈值、查看授权或安装命令行工具。</p></div>
+          <span class="position"></span>
+        </div>
+        <button type="button" class="icon-button next" aria-label="下一张截图"><svg class="icon right" aria-hidden="true" width="24" height="24"><use href="../icons.svg#right"></use></svg></button>
+      </div>
+      <p class="sample">截图中的设备和网络信息均为示例。</p>
+    </div>
+  </dialog>
+</body>
+</html>

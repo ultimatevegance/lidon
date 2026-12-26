@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-locale="en" data-auto-language>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a3d4f0">
+  <title>LidOn for Mac — Keep your MacBook awake with the lid closed</title>
+  <meta name="description" content="Keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed. Explore LidOn’s menu bar controls, timers and battery safeguards.">
+  <link rel="canonical" href="https://ultimatevegance.github.io/lidon/en/">
+  <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ultimatevegance.github.io/lidon/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://ultimatevegance.github.io/lidon/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://ultimatevegance.github.io/lidon/">
+  <meta property="og:site_name" content="LidOn">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LidOn for Mac — Keep your MacBook awake with the lid closed">
+  <meta property="og:description" content="Keep builds running and reach your MacBook over SSH or Screen Sharing with the lid closed. Explore LidOn’s menu bar controls, timers and battery safeguards.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://ultimatevegance.github.io/lidon/en/">
+  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LidOn menu bar panel with Closed-Lid Awake on and local SSH and Screen Sharing ports listening.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/lidon.png">
+  <script src="./boot.js"></script>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scenery">
+    <header class="header frame">
+      <a class="brand" href="#top" aria-label="LidOn home">
+        <img src="./assets/lidon.png" width="50" height="50" alt="">LidOn
+      </a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Feedback</a>
+      </nav>
+      <div class="tools">
+        <details class="languages">
+          <summary>
+            <svg class="icon globe" aria-hidden="true" width="24" height="24"><use href="./icons.svg#globe"></use></svg><span class="sr-only">Language: </span><span class="current-language">English</span><svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="./icons.svg#chevron"></use></svg>
+          </summary>
+          <div class="choices">
+            <a data-language="en" lang="en" hreflang="en" href="./en/" aria-current="page">English<svg class="icon check" aria-hidden="true" width="24" height="24"><use href="./icons.svg#check"></use></svg></a>
+            <a data-language="zh-hans" lang="zh-Hans" hreflang="zh-Hans" href="./zh-hans/">简体中文</a>
+            <a data-language="zh-hant" lang="zh-Hant" hreflang="zh-Hant" href="./zh-hant/">繁體中文</a>
+            <a data-language="ja" lang="ja" hreflang="ja" href="./ja/">日本語</a>
+            <a class="automatic" href="./" data-language="auto">Use browser language</a>
+          </div>
+        </details>
+        <button type="button" class="theme icon-button" aria-label="Dark appearance" aria-pressed="false" title="Dark appearance" hidden>
+          <svg class="icon moon" aria-hidden="true" width="24" height="24"><use href="./icons.svg#moon"></use></svg><svg class="icon sun" aria-hidden="true" width="24" height="24"><use href="./icons.svg#sun"></use></svg>
+        </button>
+        <button type="button" class="nav-toggle icon-button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden>
+          <svg class="icon menu" aria-hidden="true" width="24" height="24"><use href="./icons.svg#menu"></use></svg><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="./icons.svg#close"></use></svg>
+        </button>
+      </div>
+    </header>
+    <section class="hero frame" id="main" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="platform"><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="./icons.svg#mac"></use></svg>For macOS 14 and later</p>
+        <h1 id="hero-title">Close the lid.<br>Stay connected.</h1>
+        <p class="description">LidOn is a menu bar app that keeps your MacBook awake for builds, SSH and Screen Sharing, even with the lid closed and no external display.</p>
+        <div class="action-row">
+          <a class="button primary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="./icons.svg#play"></use></svg>Try the demo</a>
+          <a class="button secondary" href="./assets/en-closed-light.webp" data-gallery><svg class="icon pictures" aria-hidden="true" width="24" height="24"><use href="./icons.svg#pictures"></use></svg>View screenshots</a>
+        </div>
+      </div>
+      <div class="presentation">
+        <div class="menu-strip" aria-hidden="true">
+          <svg class="icon bluetooth" aria-hidden="true" width="24" height="24"><use href="./icons.svg#bluetooth"></use></svg><svg class="icon sound" aria-hidden="true" width="24" height="24"><use href="./icons.svg#sound"></use></svg><span class="selected"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="./icons.svg#badge"></use></svg></span><svg class="icon battery" aria-hidden="true" width="24" height="24"><use href="./icons.svg#battery"></use></svg><svg class="icon wifi" aria-hidden="true" width="24" height="24"><use href="./icons.svg#wifi"></use></svg><svg class="icon search" aria-hidden="true" width="24" height="24"><use href="./icons.svg#search"></use></svg><svg class="icon center" aria-hidden="true" width="24" height="24"><use href="./icons.svg#center"></use></svg><span>9:41</span>
+        </div>
+        <a class="shot" href="./assets/en-closed-light.webp" data-gallery aria-label="View screenshots">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/en-closed-dark.webp">
+            <img src="./assets/en-closed-light.webp" width="784" height="1162" fetchpriority="high" alt="LidOn menu bar panel with Closed-Lid Awake on and local SSH and Screen Sharing ports listening.">
+          </picture>
+          <span class="zoom"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="./icons.svg#expand"></use></svg></span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section id="demo" class="frame demo section" aria-labelledby="demo-title">
+      <div class="demo-text">
+        <p class="kicker"><svg class="icon cursor" aria-hidden="true" width="24" height="24"><use href="./icons.svg#cursor"></use></svg>Interactive demo</p>
+        <h2 id="demo-title">What happens when you close the lid?</h2>
+        <p>A build is running on this MacBook. Close the lid, then toggle Closed-Lid Awake to see when the build pauses.</p>
+        <div class="demo-choices">
+          <label class="toggle">
+            <input type="checkbox" role="switch" id="keep-awake" checked>
+            <span class="switch"></span>
+            Closed-Lid Awake
+          </label>
+          <label class="button primary lid-control">
+            <input class="sr-only" type="checkbox" id="toggle-lid">
+            <svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="./icons.svg#mac"></use></svg><span class="when-open">Close the lid</span><span class="when-shut">Open the lid</span>
+          </label>
+        </div>
+        <p class="fine">This simulation leaves your device settings untouched.</p>
+      </div>
+      <div class="experiment">
+        <div class="machine" aria-hidden="true">
+          <div class="case">
+            <div class="screen"><div class="wall"><img src="./assets/lidon.png" loading="lazy" alt="" width="64" height="64"></div></div>
+          </div>
+          <div class="deck"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="./icons.svg#badge"></use></svg></div>
+          <div class="edge"></div>
+        </div>
+        <p class="state" role="status">
+          <span class="sr-only when-shut">Lid closed. </span><span class="sr-only when-open">Lid open. </span>
+          <span class="pulse"></span>
+          <span class="working">Mac awake <span>·</span> Build running</span>
+          <span class="sleeping">Mac asleep <span>·</span> Build paused</span>
+        </p>
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <div class="frame section">
+        <div class="section-intro">
+          <h2 id="features-title">A closer look at the menu bar.</h2>
+          <p>Choose a duration, find your Mac’s address and check its battery before you step away.</p>
+        </div>
+        <div class="columns">
+          <article>
+            <svg class="icon timer" aria-hidden="true" width="24" height="24"><use href="./icons.svg#timer"></use></svg>
+            <h3>Set a timer</h3>
+            <p>Keep the Mac awake for 30 minutes to 8 hours, or until you stop it. With the lid open, you can let the display sleep independently.</p>
+          </article>
+          <article>
+            <svg class="icon connect" aria-hidden="true" width="24" height="24"><use href="./icons.svg#connect"></use></svg>
+            <h3>Find your Mac</h3>
+            <p>See local and Tailscale addresses. Copy an SSH command or Screen Sharing URL, then test the connection from your other device.</p>
+          </article>
+          <article>
+            <svg class="icon shield" aria-hidden="true" width="24" height="24"><use href="./icons.svg#shield"></use></svg>
+            <h3>Watch the battery</h3>
+            <p>While running, LidOn can try to restore sleep at a battery level you choose or when macOS reports critical heat. Unattended changes require permission.</p>
+          </article>
+        </div>
+        <div class="cli">
+          <div>
+            <h3>Check in over SSH.</h3>
+            <p>Install the optional command-line tool in Settings → Safety &amp; CLI. Run <code>lidon status</code> to check sleep mode, battery and local services in your terminal.</p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span aria-hidden="true"></span>Terminal · Example output</div>
+            <div class="command">
+              <code><span aria-hidden="true">$ </span>lidon status</code>
+              <button type="button" class="copy icon-button" aria-label="Copy command" title="Copy command" data-copied="Copied" data-failed="Select the command to copy it." hidden>
+                <svg class="icon copy" aria-hidden="true" width="24" height="24"><use href="./icons.svg#copy"></use></svg><svg class="icon check" aria-hidden="true" width="24" height="24"><use href="./icons.svg#check"></use></svg>
+              </button>
+              <span class="copy-message" role="status"></span>
+            </div>
+            <pre>Power: 82% (Battery)
+Thermal State: Cool
+Hostname: studio.local
+SSH (22): Listening
+VNC (5900): Listening</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="frame section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="questions">
+          <details>
+            <summary>Do I need an external monitor?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>No. With Closed-Lid Awake enabled, your MacBook can stay awake on battery or AC power without an external display. This mode disables system sleep even while the lid is open.</p>
+          </details>
+          <details>
+            <summary>Why does LidOn ask for administrator approval?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>Preventing idle sleep with the lid open needs no approval. Changing how the Mac sleeps when closed requires administrator approval. Optional passwordless control allows two sleep-setting operations for your macOS account, including other apps running as you. You can revoke it in Settings → Safety &amp; CLI.</p>
+          </details>
+          <details>
+            <summary>Does LidOn set up remote access?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>Set up Remote Login or Screen Sharing in macOS and make sure your devices can reach each other. LidOn shows addresses and checks local ports 22 and 5900. A listening port alone can’t confirm a connection from another device.</p>
+          </details>
+          <details>
+            <summary>Can I put an awake MacBook in my bag?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>Turn off Closed-Lid Awake and confirm that normal sleep is restored before packing your Mac. This setting can persist after quitting. Keep LidOn running for timers, the battery cutoff (20% by default) and temperature monitoring.</p>
+          </details>
+          <details>
+            <summary>Where can I download LidOn?<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="./icons.svg#plus"></use></svg></summary>
+            <p>LidOn is in development for macOS 14 and later. There’s no public download yet. The app is closed source. You can explore the demo and screenshots here without installing anything.</p>
+          </details>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="feedback-title">
+      <div class="frame">
+        <div>
+          <h2 id="feedback-title">Have a question about LidOn?</h2>
+          <p>GitHub feedback is public. Please leave out personal details and network addresses.</p>
+        </div>
+        <a class="button primary" href="https://github.com/ultimatevegance/lidon/issues/new" rel="noopener noreferrer" target="_blank">Send feedback<svg class="icon external" aria-hidden="true" width="24" height="24"><use href="./icons.svg#external"></use></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="brand" href="#top" aria-label="LidOn home"><img src="./assets/lidon.png" loading="lazy" width="40" height="40" alt="">LidOn</a>
+    <small>© 2026 LidOn. All rights reserved.</small>
+    <a href="#top">Back to top<svg class="icon up" aria-hidden="true" width="24" height="24"><use href="./icons.svg#up"></use></svg></a>
+  </footer>
+  <dialog id="gallery" aria-label="View screenshots">
+    <div class="viewer">
+      <button type="button" autofocus class="exit icon-button" aria-label="Close"><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="./icons.svg#close"></use></svg></button>
+      <div class="stage">
+        <img id="large-shot" src="./assets/en-closed-light.webp" loading="lazy" width="784" height="1162" alt="">
+      </div>
+      <div class="viewer-info">
+        <button type="button" class="icon-button prev" aria-label="Previous screenshot"><svg class="icon left" aria-hidden="true" width="24" height="24"><use href="./icons.svg#left"></use></svg></button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <div data-mode="closed"><h3>Closed-Lid Awake</h3><p>The amber shield indicates that system sleep is disabled.</p></div>
+          <div data-mode="open" hidden><h3>Lid open</h3><p>Let the display turn off while tasks keep running.</p></div>
+          <div data-mode="safety" hidden><h3>Safety &amp; CLI</h3><p>Set a battery cutoff, check permissions or install the command-line tool.</p></div>
+          <span class="position"></span>
+        </div>
+        <button type="button" class="icon-button next" aria-label="Next screenshot"><svg class="icon right" aria-hidden="true" width="24" height="24"><use href="./icons.svg#right"></use></svg></button>
+      </div>
+      <p class="sample">Screenshots use sample device and network data.</p>
+    </div>
+  </dialog>
+</body>
+</html>
