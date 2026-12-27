@@ -10,7 +10,8 @@
   --hero-body: #263f54;
   --action: #10253c;
   --on-action: white;
-  --glass: #ffffff78;
+  --demo-button: #fbf5eb;
+  --demo-hover: #fffdf9;
   --rim: #ffffffa8;
   --bar: #e3eff7;
   --preview: linear-gradient(#e1eff9, #f6f3ef 52%, #d4e2ef);
@@ -41,7 +42,8 @@
   --hero-body: #e2eefa;
   --action: #f6faff;
   --on-action: #0b2340;
-  --glass: #1c3655a8;
+  --demo-button: #1c3858;
+  --demo-hover: #284b70;
   --rim: #ffffff5c;
   --bar: #334961;
   --preview: linear-gradient(#101d2f, #23344a 52%, #132032);
@@ -112,7 +114,7 @@ code,pre { font-family: ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; 
 .button:active,.icon-button:active { transform: scale(.98); }
 .icon-button { width: 44px; height: 44px; }
 .primary { background: var(--action); color: var(--on-action); box-shadow: 0 3px 8px var(--shadow); }
-.secondary { background: var(--glass); border: 1px solid var(--rim); backdrop-filter: blur(15px); }
+.secondary { background: var(--demo-button); border: 1px solid var(--rim); }
 .play { width: 17px; height: 17px; }
 .scenery {
   position: relative;
@@ -122,6 +124,30 @@ code,pre { font-family: ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; 
   background: var(--sky) var(--landscape) no-repeat center bottom / cover;
   color: var(--hero-ink);
   isolation: isolate;
+}
+@media (min-width: 820px) {
+  /* Stretch only the reflected shoreline into the space above the demo. */
+  .scenery:not(.lost)::before,.scenery:not(.lost)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    z-index: -1;
+  }
+  .scenery:not(.lost)::before {
+    inset-block: 0;
+    background: inherit;
+    transform-origin: center calc(100% - var(--space));
+    transform: scaleY(2);
+    mask-image: linear-gradient(transparent calc(100% - var(--space)),black calc(100% - var(--space)*.6));
+  }
+  .scenery:not(.lost)::after {
+    bottom: calc(-1 * var(--space) - 1px);
+    height: calc(var(--space)*1.55);
+    background: linear-gradient(transparent, color-mix(in srgb,var(--paper) 15%,transparent) 25%,
+                                color-mix(in srgb,var(--paper) 85%,transparent) 72%,var(--paper) 97%);
+  }
 }
 .lost { min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 18px; padding: 45px 0 22vh; }
 .lost p { color: var(--hero-ink); }
@@ -274,7 +300,16 @@ nav a::after {
   left: 50%;
   transform: translateX(-50%);
 }
-.sunlight {
+/* The light and mist move across the open valley, clear of the controls. */
+.sunlight,.mist {
+  inset: 0;
+  mask-image: linear-gradient(90deg,transparent calc(50% - min(8vw,150px)),black 48%);
+}
+.sunlight::before,.mist::before {
+  content: "";
+  position: absolute;
+}
+.sunlight::before {
   left: var(--axis);
   top: var(--sun);
   width: 32cqh;
@@ -341,7 +376,7 @@ nav a::after {
   0%,82% { opacity: 1; }
   to { opacity: 0; }
 }
-.mist {
+.mist::before {
   left: 32%;
   top: calc(var(--sun) - 6%);
   width: 36%;
@@ -360,6 +395,14 @@ nav a::after {
   inset: auto 0 0;
   height: var(--depth);
   mask-image: radial-gradient(ellipse 22% 103% at 50% 100%,black 62%,transparent);
+}
+@media (min-width: 820px) {
+  /* Blend the moving bands into the extended reflection before their clip edge. */
+  .water {
+    mask-image: radial-gradient(ellipse 22% 103% at 50% 100%,black 62%,transparent),
+                linear-gradient(black 55%,transparent 99%);
+    mask-composite: intersect;
+  }
 }
 .glints {
   bottom: 0;
@@ -398,6 +441,7 @@ nav a::after {
   44% { opacity: .96; transform: scale(1.12); }
   75% { opacity: .2; transform: scale(.8); }
 }
+.scenery:not(.playing) :is(.sunlight,.mist)::before,
 .scenery:not(.playing) .art *,.scenery:not(.playing) .connected::before {
   animation-play-state: paused;
 }
@@ -817,8 +861,9 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
 .sample { color: #acbed3; text-align: center; font-size: 13px; margin-top: 10px; }
 
 @media (hover:hover) {
-  .button:hover { transform: translateY(-2px); box-shadow: 0 6px 13px var(--shadow); }
-  .secondary:hover,.tools .icon-button:hover { background-color: var(--rim); }
+  .button:hover { box-shadow: 0 6px 13px var(--shadow); }
+  .secondary:hover { background-color: var(--demo-hover); }
+  .tools .icon-button:hover { background-color: var(--rim); }
   nav a:hover::after { transform: scaleX(1); }
   .choices a:hover { background-color: var(--surface); }
   .questions summary:hover,footer a:not(.brand):hover { color: var(--accent); }
@@ -841,6 +886,7 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
 }
 /* On tablets the sky between the two columns is too narrow for the flock. */
 @media (min-width: 820px) and (max-width: 1199px) {
+  .sunlight,.mist { mask-image: linear-gradient(90deg,transparent calc(50% - 1.75vw),black 50%); }
   .flock {
     top: var(--header);
     left: calc(50% - 10vw);
@@ -913,13 +959,13 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
     transform: translateX(-50%);
     background: var(--sky) var(--portrait) center bottom / max(100%,610px) 100% no-repeat;
   }
-  /* Ease the shoreline into the page behind the translucent menu bar. */
+  /* Ease the shoreline into the page behind the menu bar. */
   .atmosphere::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 30px;
-    background: linear-gradient(transparent, var(--paper) 94%);
+    height: 58px;
+    background: linear-gradient(transparent, var(--paper) 98%);
   }
   .art { width: max(100%,610px); height: 100%; --image: var(--portrait); --depth: 9cqh; --sun: 75.4%; --axis: 50%; }
   .horizon {
@@ -934,7 +980,8 @@ dialog .icon-button { background: #ffffff1e; flex: none; color: white; }
   .flock { width: 100vw; height: 76px; top: calc(100% - var(--lake)); }
   .water { mask-image: radial-gradient(ellipse 37% 103% at 50% 100%,black 64%,transparent); }
   .glints { width: 74%; }
-  .stars { bottom: 37%; }
+  .sunlight,.mist { mask-image: linear-gradient(to top,black calc(var(--lake) - 46px),transparent var(--lake)); }
+  .stars { bottom: 37%; mask-image: linear-gradient(black 34%,transparent 55%); }
   .platform { font-size: 14px; justify-content: center; }
   h1 { font-size: clamp(46px,10vw,72px); }
   :is(:lang(zh),:lang(ja)) h1 { font-size: clamp(54px,11.2vw,76px); }
