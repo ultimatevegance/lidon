@@ -4,44 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#a3d4f0">
-  <title>LidOn for Mac — 闔上螢幕，保持連線</title>
-  <meta name="description" content="下載 LidOn，讓 MacBook 闔蓋後繼續編譯專案。無需外接顯示器，也能透過 SSH 或螢幕共享遠端存取。支援定時防止睡眠、低電量與過熱保護。">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b15">
+  <title>Runloft for Mac — 你的 Mac，一目瞭然。</title>
+  <meta name="description" content="認識全新的 Runloft 系統儀表板。下載目前的 LidOn 選單列工具，讓 MacBook 在闔蓋後繼續運作。">
   <link rel="canonical" href="https://ultimatevegance.github.io/lidon/zh-hant/">
   <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/lidon/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/lidon/zh-hans/">
   <link rel="alternate" hreflang="zh-Hant" href="https://ultimatevegance.github.io/lidon/zh-hant/">
   <link rel="alternate" hreflang="ja" href="https://ultimatevegance.github.io/lidon/ja/">
   <link rel="alternate" hreflang="x-default" href="https://ultimatevegance.github.io/lidon/">
-  <meta property="og:site_name" content="LidOn">
+  <meta property="og:site_name" content="Runloft">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LidOn for Mac — 闔上螢幕，保持連線">
-  <meta property="og:description" content="下載 LidOn，讓 MacBook 闔蓋後繼續編譯專案。無需外接顯示器，也能透過 SSH 或螢幕共享遠端存取。支援定時防止睡眠、低電量與過熱保護。">
+  <meta property="og:title" content="Runloft for Mac — 你的 Mac，一目瞭然。">
+  <meta property="og:description" content="認識全新的 Runloft 系統儀表板。下載目前的 LidOn 選單列工具，讓 MacBook 在闔蓋後繼續運作。">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://ultimatevegance.github.io/lidon/zh-hant/">
-  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/share-zh-hant.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LidOn 選單列面板，闔蓋不休眠已開啟，本機 SSH 和螢幕共享通訊埠正在監聽。">
+  <meta property="og:image" content="https://ultimatevegance.github.io/lidon/assets/runloft-dashboard-zh-hant.png">
+  <meta property="og:image:width" content="2280">
+  <meta property="og:image:height" content="1672">
+  <meta property="og:image:alt" content="Runloft 儀表板，顯示 CPU、記憶體、網路、儲存空間、電源和 AI 活動。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
-  <link rel="apple-touch-icon" href="../assets/lidon.png">
-  <script src="../boot.js"></script>
-  <link rel="stylesheet" href="../site.css">
-  <script defer src="../site.js"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../assets/runloft.png">
+  <script src="../boot.js?v=2"></script>
+  <link rel="stylesheet" href="../site.css?v=2">
+  <script defer src="../site.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
   <div class="scenery">
     <header class="header frame">
-      <a class="brand" href="#top" aria-label="LidOn 首頁">
-        <img src="../assets/lidon.png" width="50" height="50" alt="">LidOn
+      <a class="brand" href="#top" aria-label="Runloft 首頁">
+        <img src="../assets/runloft.png" width="50" height="50" alt="">Runloft
       </a>
       <nav id="navigation" aria-label="網站導覽">
-        <a href="#demo">互動示範</a>
-        <a href="../assets/zh-hant-closed-light.webp" data-gallery>查看截圖</a>
         <a href="#features">功能介紹</a>
+        <a href="#download">下載 LidOn</a>
+        <a href="#demo">互動示範</a>
         <a href="#faq">常見問題</a>
         <a href="#contact">意見回饋</a>
       </nav>
@@ -68,46 +68,141 @@
     </header>
     <section class="hero frame" id="main" aria-labelledby="hero-title">
       <div class="intro">
-        <div class="atmosphere" aria-hidden="true">
-          <div class="art">
-            <div class="sunlight"></div>
-            <div class="mist"></div>
-            <div class="water"></div>
-            <div class="stars"></div>
-          </div>
-        </div>
-        <button type="button" class="motion icon-button" data-pause="暫停動畫" data-resume="繼續播放動畫" hidden>
-          <svg class="icon pause" aria-hidden="true" width="24" height="24"><use href="../icons.svg#pause"></use></svg><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>
-        </button>
-        <p class="platform">
-          <span><svg class="icon mac" aria-hidden="true" width="24" height="24"><use href="../icons.svg#mac"></use></svg><span class="requirement">適用於 macOS 14 或以上版本</span><span class="compact-requirement">macOS 14+</span></span>
-          <a href="#stats" title="下載與安裝統計"><svg class="icon chart" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chart"></use></svg>下載統計</a>
-        </p>
-        <h1 id="hero-title">闔上螢幕，<br>保持<span class="connected">連線</span>。</h1>
-        <p class="description">在 LidOn 選單列面板開啟「闔蓋不休眠」，MacBook 就能闔蓋編譯專案。無需外接顯示器，也能透過 SSH 或螢幕共享遠端存取。</p>
+        <p class="edition">Runloft for macOS</p>
+        <h1 id="hero-title">你的 Mac，<br>一目瞭然。</h1>
+        <p class="description">隨時查看系統負載和 AI 用量。選取編譯或算圖程序，讓 Mac 保持喚醒，直到工作完成。</p>
         <div class="action-row">
-          <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下載 Mac 版</a>
-          <a class="button secondary" href="#demo"><svg class="icon play" aria-hidden="true" width="24" height="24"><use href="../icons.svg#play"></use></svg>體驗闔蓋示範</a>
+          <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.2/LidOn-1.0.2-102-universal.zip" aria-describedby="availability"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下載 LidOn</a>
+          <a class="button secondary" href="#features">探索功能<svg class="icon down" aria-hidden="true" width="24" height="24"><use href="../icons.svg#down"></use></svg></a>
         </div>
-        <p class="release-row">
-          <span id="release-info">v1.0.0 · ZIP 2.2 MB · 已通過 Apple 公證</span>
-          <a href="#homebrew" aria-label="使用 Homebrew 安裝">Homebrew <svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chevron"></use></svg></a>
-        </p>
+        <p class="availability" id="availability">目前可下載 LidOn v1.0.2。Runloft 儀表板將在 2.0 版推出。</p>
       </div>
-      <div class="presentation">
-        <div class="menu-strip" aria-hidden="true">
-          <svg class="icon bluetooth" aria-hidden="true" width="24" height="24"><use href="../icons.svg#bluetooth"></use></svg><svg class="icon sound" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sound"></use></svg><span class="selected"><svg class="icon badge" aria-hidden="true" width="24" height="24"><use href="../icons.svg#badge"></use></svg></span><svg class="icon battery" aria-hidden="true" width="24" height="24"><use href="../icons.svg#battery"></use></svg><svg class="icon wifi" aria-hidden="true" width="24" height="24"><use href="../icons.svg#wifi"></use></svg><svg class="icon search" aria-hidden="true" width="24" height="24"><use href="../icons.svg#search"></use></svg><svg class="icon center" aria-hidden="true" width="24" height="24"><use href="../icons.svg#center"></use></svg><span>9:41</span>
-        </div>
-        <a class="shot" href="../assets/zh-hant-closed-light.webp" data-gallery aria-label="查看截圖">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../assets/zh-hant-closed-dark.webp">
-            <img src="../assets/zh-hant-closed-light.webp" width="784" height="1150" fetchpriority="high" alt="LidOn 選單列面板，闔蓋不休眠已開啟，本機 SSH 和螢幕共享通訊埠正在監聽。">
-          </picture>
+      <div class="showcase">
+        <div class="orbit" aria-hidden="true"><span></span><span></span><i></i></div>
+        <a class="dashboard" data-preview="儀表板" data-alt="Runloft 儀表板，顯示 CPU、記憶體、網路、儲存空間、電源和 AI 活動。" href="../assets/runloft-dashboard-zh-hant.png" aria-label="放大 · 儀表板">
+          <img src="../assets/runloft-dashboard-zh-hant.png" alt="Runloft 儀表板，顯示 CPU、記憶體、網路、儲存空間、電源和 AI 活動。" width="2280" height="1672" fetchpriority="high">
         </a>
+        <div class="screen-tools" hidden>
+          <div class="screen-switch" role="group" aria-label="Runloft 截圖">
+            <button type="button" aria-pressed="true"><svg class="icon monitor" aria-hidden="true" width="24" height="24"><use href="../icons.svg#monitor"></use></svg>儀表板</button>
+            <button type="button" aria-pressed="false"><svg class="icon sparkle" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sparkle"></use></svg>AI 用量</button>
+          </div>
+          <button type="button" class="enlarge"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg>放大</button>
+        </div>
       </div>
     </section>
   </div>
   <main>
+    <section id="features" class="frame section tour" aria-labelledby="features-title">
+      <h2 id="features-title">你的 Mac 正在忙什麼？</h2>
+      <div class="explorer">
+        <div class="feature-list">
+          <details name="explore" open>
+            <summary><svg class="icon monitor" aria-hidden="true" width="24" height="24"><use href="../icons.svg#monitor"></use></svg>系統監控<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>找出最佔記憶體的 App，在支援的機型上查看溫度，直接在儀表板測速。把常看的指標釘選到選單列，也可以放在桌面小工具上。</p>
+          </details>
+          <details name="explore">
+            <summary><svg class="icon timer" aria-hidden="true" width="24" height="24"><use href="../icons.svg#timer"></use></svg>防睡眠與任務守護<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>可以不限時、自訂時間，或選取一個程序，結束後讓 Mac 恢復睡眠。螢幕恆亮與闔蓋不睡眠可分開設定。</p>
+          </details>
+          <details name="explore">
+            <summary><svg class="icon sparkle" aria-hidden="true" width="24" height="24"><use href="../icons.svg#sparkle"></use></svg>AI 用量<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>依日期和模型檢視 Codex、Claude Code 的 Token 用量。選單列可以顯示今日總量或最近記錄的 Codex 剩餘額度。本機對話紀錄只在你啟用後讀取。</p>
+            <a class="ai-link" href="../assets/runloft-usage-zh-hant.png" data-preview="AI 用量" data-alt="Runloft AI 用量面板，以模擬資料顯示 Token 總量、每日活動和額度。">檢視 AI 用量面板<svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg></a>
+          </details>
+          <details name="explore">
+            <summary><svg class="icon disk" aria-hidden="true" width="24" height="24"><use href="../icons.svg#disk"></use></svg>系統清理<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
+            <p>找出大型檔案與重複檔案，檢查 App、Xcode 和 AI 工具的快取。將要保留的路徑設為受保護，確認後才會將選取的檔案移到垃圾桶。</p>
+          </details>
+        </div>
+        <div class="exhibit">
+          <div class="instruments">
+            <div class="instrument monitor">
+              <div class="meter"><strong><span id="load">38.2</span><small>%</small></strong>CPU</div>
+              <div class="readings">
+                <div><span>記憶體</span><strong><b id="memory">19.7</b> <small>GiB</small></strong></div>
+                <div><span>下載速度</span><strong><b id="speed">4.7</b> <small>MB/s</small></strong></div>
+              </div>
+              <div class="trace" hidden>
+                <svg viewBox="0 0 480 86" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fade" x2="0" y2="1">
+                      <stop stop-color="#77abff" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="#77abff" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="area" fill="url(#fade)"/>
+                  <path class="cpu-line"/>
+                  <path class="net-line"/>
+                  <g id="marker">
+                    <line y1="0" y2="86" stroke="#cbdcff" stroke-opacity=".6"/>
+                    <circle r="5" fill="#97abff"/><circle r="5" fill="#4fe8e5"/>
+                  </g>
+                </svg>
+                <input type="range" min="0" value="12" max="12" aria-label="最近一分鐘的 CPU 負載"
+                       data-ago="{n} 秒前" data-now="現在">
+                <div class="axis" aria-hidden="true"><span></span><span>CPU</span><span>下載速度</span></div>
+              </div>
+            </div>
+            <div class="instrument guard" hidden>
+              <div class="task-icon"><svg class="icon timer" aria-hidden="true" width="24" height="24"><use href="../icons.svg#timer"></use></svg></div>
+              <strong>直到編譯完成</strong>
+              <label class="toggle">
+                <input type="checkbox" role="switch" checked>
+                <span class="switch"></span>
+                <span class="guard-on">任務守護已開啟</span><span class="guard-off">任務守護已關閉</span>
+              </label>
+            </div>
+            <div class="instrument ai" hidden>
+              <div class="trend-label"><span>過去 7 天</span><strong>3.8M <small>tokens</small></strong></div>
+              <div class="bars" aria-hidden="true">
+                <i style="--a:25%;--b:20%"></i><i style="--a:36%;--b:12%"></i>
+                <i style="--a:24%;--b:11%"></i><i style="--a:59%;--b:18%"></i>
+                <i style="--a:32%;--b:25%"></i><i style="--a:65%;--b:29%"></i>
+                <i style="--a:53%;--b:22%"></i>
+              </div>
+              <div class="legend"><span>Codex</span><span>Claude Code</span></div>
+            </div>
+            <div class="instrument clean" hidden>
+              <div class="meter"><strong><output>4.8</output><small> GB</small></strong>已選取</div>
+              <div class="files">
+                <label><input type="checkbox" checked value="32">Xcode <span>3.2 GB</span></label>
+                <label><input type="checkbox" checked value="16">App 快取 <span>1.6 GB</span></label>
+                <label><input type="checkbox" value="12">AI <span>1.2 GB</span></label>
+              </div>
+            </div>
+          </div>
+          <p class="fine">互動示範 · 範例資料</p>
+        </div>
+      </div>
+    </section>
+    <section id="download" aria-labelledby="release-title">
+      <div class="frame section stable">
+        <div class="stable-info">
+          <div class="release-label">
+            <img src="../assets/lidon.png" loading="lazy" alt="" width="46" height="46">
+            正式版下載 · LidOn 1.0.2 (102)
+          </div>
+          <h2 id="release-title">用 LidOn 讓任務繼續。</h2>
+          <p>LidOn 讓 MacBook 在闔蓋後繼續運作。目前的下載套件僅包含原版選單列防睡眠工具，Runloft 儀表板將在 2.0 版推出。</p>
+          <div class="action-row">
+            <a class="button primary" href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.2/LidOn-1.0.2-102-universal.zip" aria-describedby="release-info"><svg class="icon download" aria-hidden="true" width="24" height="24"><use href="../icons.svg#download"></use></svg>下載 LidOn</a>
+            <a class="gallery-link" href="../assets/zh-hant-closed-light.webp" data-gallery>LidOn 截圖<svg class="icon right" aria-hidden="true" width="24" height="24"><use href="../icons.svg#right"></use></svg></a>
+          </div>
+          <p class="release-row">
+            <span id="release-info">適用於 macOS 14 或以上版本 · ZIP 2.3 MB · 已通過 Apple 公證</span>
+            <a href="#homebrew" aria-label="使用 Homebrew 安裝">Homebrew <svg class="icon chevron" aria-hidden="true" width="24" height="24"><use href="../icons.svg#chevron"></use></svg></a>
+            <a href="#stats">下載統計</a>
+          </p>
+        </div>
+        <a class="shot" href="../assets/zh-hant-closed-light.webp" data-gallery aria-label="LidOn 截圖">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/zh-hant-closed-dark.webp">
+            <img src="../assets/zh-hant-closed-light.webp" width="784" height="1150" loading="lazy" alt="LidOn 截圖">
+          </picture>
+        </a>
+      </div>
+    </section>
     <section id="demo" class="frame demo section" aria-labelledby="demo-title">
       <div class="demo-text">
         <p class="kicker"><svg class="icon cursor" aria-hidden="true" width="24" height="24"><use href="../icons.svg#cursor"></use></svg>互動示範</p>
@@ -142,11 +237,11 @@
         </p>
       </div>
     </section>
-    <section id="features" aria-labelledby="features-title">
+    <section id="legacy" aria-labelledby="legacy-title">
       <div class="frame section">
         <div class="section-intro">
-          <h2 id="features-title">從選單列掌握 Mac 的狀態。</h2>
-          <p>離開前，設定防止睡眠的時間、拷貝連線位址，再確認電量。</p>
+          <h2 id="legacy-title">離開電腦前，準備好這三件事。</h2>
+          <p>從選單列設定時長、拷貝連線位址，再確認剩餘電量。</p>
         </div>
         <div class="columns">
           <article>
@@ -193,15 +288,15 @@ VNC (5900): 正在監聽</pre>
       <div class="questions">
           <details id="install" open>
             <summary>如何安裝 LidOn？<svg class="icon plus" aria-hidden="true" width="24" height="24"><use href="../icons.svg#plus"></use></svg></summary>
-            <p>按一下「下載 Mac 版」取得 ZIP 檔案。解壓縮後，將 LidOn 拖到「應用程式」檔案夾並開啟，就能在選單列看到盾牌圖像。LidOn 是一款閉源 App，已使用 Developer ID 憑證簽署並通過 Apple 公證。</p>
+            <p>按一下「下載 LidOn」取得 ZIP 檔案。解壓縮後，將 LidOn 拖到「應用程式」檔案夾並開啟，就能在選單列看到盾牌圖像。LidOn 是一款閉源 App，已使用 Developer ID 憑證簽署並通過 Apple 公證。</p>
             <p>適用於 macOS 14 或以上版本 · 支援搭載 Apple 晶片或 Intel 處理器的 Mac</p>
             <div class="release-links">
-              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip">下載 Mac 版</a>
-              <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.0">版本說明</a>
-              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.0/LidOn-1.0.0-100-universal.zip.sha256">下載 SHA-256 檢查碼檔案</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.2/LidOn-1.0.2-102-universal.zip">下載 LidOn</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/tag/v1.0.2">版本說明</a>
+              <a href="https://github.com/ultimatevegance/lidon/releases/download/v1.0.2/LidOn-1.0.2-102-universal.zip.sha256">下載 SHA-256 檢查碼檔案</a>
             </div>
             <h3 id="homebrew" tabindex="-1">使用 Homebrew 安裝</h3>
-            <p>如果之前手動安裝過 LidOn，請先結束 LidOn，並將原來的副本移出「應用程式」檔案夾。接著在「終端機」中執行以下指令：</p>
+            <p>如果之前手動安裝過 LidOn，請先結束 LidOn，並將原來的副本移出「應用程式」檔案夾。接著在「終端機」中執行以下指令。</p>
             <div class="terminal command">
               <code id="brew-command">brew install --cask ultimatevegance/tap/lidon</code>
               <button type="button" class="copy icon-button" aria-label="拷貝指令: Homebrew" title="拷貝指令" data-copied="已拷貝" data-failed="請選取指令後手動拷貝。" hidden>
@@ -238,7 +333,7 @@ VNC (5900): 正在監聽</pre>
           <dd><span class="unreported">暫無公開資料</span></dd>
         </div>
         <div>
-          <dt>最新版下載次數 <span>v1.0.0</span></dt>
+          <dt>最新版下載次數 <span>v1.0.2</span></dt>
           <dd><span class="unreported">暫無公開資料</span></dd>
         </div>
         <div>
@@ -256,7 +351,7 @@ VNC (5900): 正在監聽</pre>
     <section id="contact" aria-labelledby="feedback-title">
       <div class="frame">
         <div>
-          <h2 id="feedback-title">想聊聊 LidOn 嗎？</h2>
+          <h2 id="feedback-title">對 Runloft 或 LidOn 有疑問？</h2>
           <p>GitHub 上的意見會公開顯示，請勿填寫個人資訊或網路位址。</p>
         </div>
         <a class="button primary" href="https://github.com/ultimatevegance/lidon/issues/new" rel="noopener noreferrer" target="_blank">提供意見<svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
@@ -264,15 +359,30 @@ VNC (5900): 正在監聽</pre>
     </section>
   </main>
   <footer class="frame">
-    <a class="brand" href="#top" aria-label="LidOn 首頁"><img src="../assets/lidon.png" loading="lazy" width="40" height="40" alt="">LidOn</a>
-    <small>© 2026 LidOn. 保留所有權利。</small>
+    <a class="brand" href="#top" aria-label="Runloft 首頁"><img src="../assets/runloft.png" loading="lazy" width="40" height="40" alt="">Runloft</a>
+    <small>© 2027 Runloft. 保留所有權利。</small>
     <div class="author-links" id="author">
       <a href="https://github.com/ultimatevegance" rel="author noopener noreferrer" target="_blank" title="@ultimatevegance">GitHub<span class="sr-only"> @ultimatevegance</span><svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
       <a href="https://justuswoolworth.dev/" rel="author noopener noreferrer" target="_blank" title="justuswoolworth.dev">個人網站<span class="sr-only"> justuswoolworth.dev</span><svg class="icon external" aria-hidden="true" width="24" height="24"><use href="../icons.svg#external"></use></svg></a>
     </div>
     <a href="#top">回到頂端<svg class="icon up" aria-hidden="true" width="24" height="24"><use href="../icons.svg#up"></use></svg></a>
   </footer>
-  <dialog id="gallery" aria-label="查看截圖">
+  <dialog id="dashboard-viewer" aria-label="Runloft 截圖">
+    <button type="button" class="preview-exit icon-button" autofocus aria-label="關閉"><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg></button>
+    <button type="button" class="preview-zoom" aria-pressed="false"><svg class="icon expand" aria-hidden="true" width="24" height="24"><use href="../icons.svg#expand"></use></svg>縮放圖片</button>
+    <img alt="Runloft 儀表板，顯示 CPU、記憶體、網路、儲存空間、電源和 AI 活動。" src="../assets/runloft-dashboard-zh-hant.png" loading="lazy" tabindex="0" role="button"
+         aria-label="縮放圖片" aria-describedby="preview-description" aria-pressed="false">
+    <div class="preview-switch">
+      <button type="button" class="icon-button" data-step="-1" aria-label="上一張截圖"><svg class="icon left" aria-hidden="true" width="24" height="24"><use href="../icons.svg#left"></use></svg></button>
+      <div role="status" aria-atomic="true">
+        <strong></strong>
+        <small>範例資料 · <span></span></small>
+        <span class="sr-only" id="preview-description"></span>
+      </div>
+      <button type="button" class="icon-button" data-step="1" aria-label="下一張截圖"><svg class="icon right" aria-hidden="true" width="24" height="24"><use href="../icons.svg#right"></use></svg></button>
+    </div>
+  </dialog>
+  <dialog id="gallery" aria-label="LidOn 截圖">
     <div class="viewer">
       <button type="button" autofocus class="exit icon-button" aria-label="關閉"><svg class="icon close" aria-hidden="true" width="24" height="24"><use href="../icons.svg#close"></use></svg></button>
       <div class="stage">

@@ -1,22 +1,35 @@
-# LidOn for Mac
+# Runloft — Your Mac, at a glance.
 
 [English](https://ultimatevegance.github.io/lidon/en/) · [简体中文](https://ultimatevegance.github.io/lidon/zh-hans/) · [繁體中文](https://ultimatevegance.github.io/lidon/zh-hant/) · [日本語](https://ultimatevegance.github.io/lidon/ja/)
 
-LidOn is a macOS menu bar app that keeps your MacBook awake with the lid closed. [Try the browser demo](https://ultimatevegance.github.io/lidon/#demo) to see how it works.
+**Runloft 2.0 brings a native Mac dashboard to LidOn.** Check what’s consuming memory, keep a build awake until it finishes, track local AI usage and review files before clearing space.
 
-**[Download LidOn for Mac](https://ultimatevegance.github.io/lidon/)** · [Latest release, ZIP and SHA-256 checksum](https://github.com/ultimatevegance/lidon/releases/latest)
+**[Download for Mac](https://ultimatevegance.github.io/lidon/#download)** · [Release notes, ZIP and SHA-256 checksum](https://github.com/ultimatevegance/lidon/releases/latest) · [Try the interactive demo](https://ultimatevegance.github.io/lidon/#features)
 
-Requires macOS 14 or later on Apple silicon or Intel. Unzip the download, move LidOn to Applications, then open it from there. The app is signed with Developer ID and notarized by Apple.
+![Runloft dashboard showing example CPU load, memory, storage and network activity](docs/assets/runloft-dashboard.png)
 
-**Install with Homebrew:** If you installed LidOn manually, quit it and move the old copy out of Applications first. Then run this command in Terminal:
+## In Runloft 2
+
+- **System monitor.** Pin readings to the menu bar or desktop. Inspect memory use by app, check available temperature sensors and run a network speed test.
+- **Task Guard.** Choose a duration or keep your Mac awake until a process exits. Control the display separately. [Try the closed-lid demo](https://ultimatevegance.github.io/lidon/#demo) for MacBook.
+- **[AI usage](docs/assets/runloft-usage-en.png).** Opt in to read Codex and Claude Code usage from local session records. Compare the last 7 or 30 days. The menu bar can show today’s tokens or the last reported Codex quota. Records may be incomplete.
+- **Storage.** Locate large and duplicate files, review app and developer caches, and confirm what moves to the Trash.
+
+## Installation and updates
+
+Requires macOS 14 or later on Apple silicon or Intel. Check the version on the [download page](https://ultimatevegance.github.io/lidon/#download). Version 1 is the original LidOn menu bar app. Version 2 adds the Runloft dashboard.
+
+Quit the running app before updating. Unzip the download, drag `LidOn.app` to Applications, then open it from there. Runloft keeps the original application filename, preferences, `lidon` command and Homebrew cask for compatibility. Public builds are signed with Developer ID and notarized by Apple.
+
+If you switch from manual installation to Homebrew, quit the app and move the old copy out of Applications first. The cask may update later than the ZIP.
 
 ```sh
 brew install --cask ultimatevegance/tap/lidon
 ```
 
-Turn off Closed-Lid Awake and confirm normal sleep has been restored before putting your MacBook in a bag. The setting can persist after you quit LidOn.
+**Turn off Closed-Lid Awake and confirm normal sleep has been restored before putting your MacBook in a bag.** The setting can persist after you quit the app.
 
-LidOn is closed source. This Git repository and GitHub’s automatic “Source code” archives contain only the website and release automation. The demo uses sample data and never reads your Mac’s power settings or network configuration.
+Runloft is closed source. This repository and GitHub’s automatic “Source code” archives contain only the public website and release automation. The web demos use sample data and never read your Mac’s files, power settings or network configuration.
 
 ## Download statistics
 
@@ -30,7 +43,9 @@ GitHub Actions refreshes the static pages every six hours using public counts. S
 
 ## Website maintenance
 
-Edit the page template or translations under `site/`, then run `node site/build.mjs`. Serve `docs/` with a local HTTP server to preview the site. The checked-in HTML uses sample release metadata for offline previews. Production pages use the latest verified GitHub Release.
+Edit the template and translations under `site/`, then run `node site/build.mjs` and serve `docs/` with a local HTTP server. The default build uses a known public release. Production requires `LIDON_RELEASE` from the verification job. The version selects the correct product name, installer help, screenshots and download links in all four languages. Keep the ZIP and bundle names unchanged.
+
+Store localized screenshots under `docs/assets/` as `runloft-dashboard-<locale>.png` (English uses `runloft-dashboard.png`) and `runloft-usage-<locale>.png`. Capture only simulated device and usage data.
 
 ## Release process
 

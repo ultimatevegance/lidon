@@ -28,7 +28,7 @@
           message.hidden = message.dataset.message !== id
           if (!message.hidden) {
             root.lang = message.lang || "en"
-            document.title = message.textContent + " · LidOn"
+            document.title = message.textContent + " · Runloft"
           }
         })
         document.querySelector(".lost a").href = `/lidon/${id}/`
@@ -43,5 +43,5 @@
   const dark = matchMedia("(prefers-color-scheme: dark)").matches
   root.dataset.theme = theme === "dark" || theme === "light" ? theme : dark ? "dark" : "light"
   if (theme === "dark" || theme === "light") root.dataset.manualTheme = ""
-  document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#0a1b31" : "#a3d4f0"
+  document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#070b15" : "#f3f8ff"
 })()

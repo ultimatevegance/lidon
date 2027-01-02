@@ -18,6 +18,9 @@ REPO = "ultimatevegance/lidon"
 TEAM = "47CZNZV3E7"
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 ZIP_NAME = re.compile(rf"LidOn-({VERSION})-([1-9][0-9]*)-universal\.zip")
+LANGUAGES = ("en", "ja", "zh-Hans", "zh-Hant")
+WIDGET = "PlugIns/RunloftWidget.appex"
+WIDGET_ID = "com.lidon.macos.widget"
 MAX_BYTES = 64 * 1024 * 1024
 MAX_COUNT = 2**53 - 1
 BREW_URL = "https://formulae.brew.sh/api/analytics/cask-install/365d.json"
@@ -37,6 +40,40 @@ def api(path, *args):
                                               timeout=60))
 
 
+def runloft_layout(version):
+    return int(version.split(".")[0]) >= 2
+
+
+def bundle_files(version):
+    """Exact allowlist per release generation, relative to LidOn.app/Contents."""
+    files = {
+        "CodeResources", "_CodeSignature/CodeResources", "Info.plist", "PkgInfo",
+        "MacOS/LidOn", "MacOS/lidon-cli", "Resources/Assets.car",
+    }
+    files.update(f"Resources/{lang}.lproj/{table}.strings"
+                 for lang in LANGUAGES for table in ("InfoPlist", "Localizable"))
+    if not runloft_layout(version):
+        return files | {"Resources/AppIcon.icns"}
+
+    files.update({"Resources/Runloft.icns", "Resources/BrandIcons/Lucide/LICENSE.txt"})
+    files.update(f"Resources/BrandIcons/{icon}.png" for icon in (
+        "aider", "claude-code", "codex", "gemini-cli", "llama-cpp", "ollama",
+        "opencode-dark", "opencode-light",
+    ))
+    files.update(f"Resources/BrandIcons/Lucide/{icon}.svg" for icon in (
+        "app-window", "arrow-down-up", "arrow-down", "arrow-up", "battery-full", "cpu",
+        "file-text", "globe", "hammer", "hard-drive", "laptop", "layers", "layout-grid",
+        "memory-stick", "monitor", "orbit", "package", "panel-top", "scan-line", "settings",
+        "shield-check", "sliders-horizontal", "sparkles", "thermometer", "zap",
+    ))
+    files.update(f"{WIDGET}/Contents/{name}" for name in (
+        "Info.plist", "MacOS/RunloftWidget", "_CodeSignature/CodeResources",
+    ))
+    files.update(f"{WIDGET}/Contents/Resources/{lang}.lproj/Localizable.strings"
+                 for lang in LANGUAGES)
+    return files
+
+
 def inspect_archive(path, digest, *, extract_to=None):
     """Check package integrity and metadata on any platform. CI never extracts the app."""
     match = ZIP_NAME.fullmatch(path.name)
@@ -45,14 +82,7 @@ def inspect_archive(path, digest, *, extract_to=None):
             "Unexpected ZIP size or SHA-256")
     version, build = match.groups()
     # Review bundle layout changes explicitly. Never extract arbitrary paths or run the app.
-    files = {
-        "CodeResources", "_CodeSignature/CodeResources", "Info.plist", "PkgInfo",
-        "MacOS/LidOn", "MacOS/lidon-cli", "Resources/AppIcon.icns", "Resources/Assets.car",
-    }
-    files.update(f"Resources/{lang}.lproj/{table}.strings"
-                 for lang in ("en", "ja", "zh-Hans", "zh-Hant")
-                 for table in ("InfoPlist", "Localizable"))
-    paths = {f"LidOn.app/Contents/{name}" for name in files}
+    paths = {f"LidOn.app/Contents/{name}" for name in bundle_files(version)}
     dirs = {f"{parent}/" for name in paths for parent in Path(name).parents if parent != Path(".")}
     with ZipFile(path) as archive:
         names = archive.namelist()
@@ -80,6 +110,14 @@ def inspect_archive(path, digest, *, extract_to=None):
         expected = {"CFBundleIdentifier": "com.lidon.macos", "CFBundleExecutable": "LidOn",
                     "CFBundleShortVersionString": version, "CFBundleVersion": build,
                     "LSMinimumSystemVersion": "14.0"}
+        if runloft_layout(version):
+            widget = plistlib.loads(archive.read(f"LidOn.app/Contents/{WIDGET}/Contents/Info.plist"))
+            widget_expected = {**expected, "CFBundleIdentifier": WIDGET_ID,
+                               "CFBundleExecutable": "RunloftWidget", "CFBundlePackageType": "XPC!"}
+            require(all(widget.get(k) == v for k, v in widget_expected.items()) and
+                    widget.get("NSExtension", {}).get("NSExtensionPointIdentifier") ==
+                    "com.apple.widgetkit-extension", "Incorrect widget metadata")
+            expected.update(CFBundleDisplayName="Runloft", CFBundleIconName="Runloft")
         require(all(info.get(k) == v for k, v in expected.items()), "Incorrect app metadata")
     print(f"Verified {path.name}: {digest}")
     return {"version": version, "build": int(build), "bytes": path.stat().st_size}
@@ -91,8 +129,12 @@ def verify_archive(path, digest):
     with TemporaryDirectory() as tmp:
         metadata = inspect_archive(path, digest, extract_to=Path(tmp))
         app = Path(tmp) / "LidOn.app"
-        for name, identifier in (("LidOn", "com.lidon.macos"), ("lidon-cli", "lidon-cli")):
-            executable = app / "Contents" / "MacOS" / name
+        cli = app / "Contents/MacOS/lidon-cli"
+        targets = [(app, app / "Contents/MacOS/LidOn", "com.lidon.macos"), (cli, cli, "lidon-cli")]
+        if runloft_layout(metadata["version"]):
+            widget = app / "Contents" / WIDGET
+            targets.append((widget, widget / "Contents/MacOS/RunloftWidget", WIDGET_ID))
+        for target, executable, identifier in targets:
             archs = subprocess.check_output(["lipo", "-archs", executable], text=True).split()
             require(set(archs) == {"arm64", "x86_64"}, "Expected a universal executable")
             requirement = (f'anchor apple generic and identifier "{identifier}" and '
@@ -100,7 +142,7 @@ def verify_archive(path, digest):
                            'certificate leaf[field.1.2.840.113635.100.6.1.13] exists and '
                            f'certificate leaf[subject.OU] = "{TEAM}"')
             subprocess.run(["codesign", "--verify", "--all-architectures", "--deep", "--strict",
-                            f"-R={requirement}", app if name == "LidOn" else executable], check=True)
+                            f"-R={requirement}", target], check=True)
         subprocess.run(["xcrun", "stapler", "validate", app], check=True)
     print("Verified both architectures, Developer ID signatures and stapled Apple ticket.")
     return metadata
